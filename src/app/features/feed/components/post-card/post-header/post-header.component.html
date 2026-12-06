@@ -1,0 +1,65 @@
+<div class=" relative flex items-start justify-between p-5">
+
+    <!-- LEFT -->
+    <div class="flex items-start gap-3">
+  
+      <!-- AVATAR -->
+      <img
+        [src]="post.user.photo"
+        class="avatar h-11 w-11 rounded-full border border-line object-cover"
+      />
+  
+      <!-- USER INFO -->
+      <div>
+  
+        <!-- NAME -->
+        <h3 class="font-semibold leading-none text-ink">
+          {{ post.user.name }}
+        </h3>
+  
+        <!-- USERNAME + TIME + PRIVACY -->
+        <div class="mt-1.5 flex items-center gap-2 text-xs text-muted">
+  
+          <span>@{{ post.user.username }}</span>
+  
+          <span>•</span>
+  
+          <span>{{post.createdAt | timeAgo}}</span>
+  
+          <span>•</span>
+  
+          <div class="flex items-center gap-1">
+            <i class="fa-solid fa-earth-americas text-[10px]"></i>
+            <span>{{ post.privacy }}</span>
+          </div>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+    <!-- MENU -->
+    <button class=" cursor-pointer text-muted transition hover:text-ink " (click)="toggleMenu()">
+      
+      <i class="fa-solid fa-ellipsis"></i>
+      @if(showMenu) {
+
+        <div class="surface absolute right-4 top-14 z-20 w-40 rounded-xl p-2 shadow-[var(--shadow-pop)]">
+      
+          <button class="w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-muted transition hover:bg-surface-2 hover:text-ink">
+            Edit Post
+          </button>
+      
+          <button class="w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-like transition hover:bg-like/10">
+            Delete Post
+          </button>
+      
+        </div>
+      
+      }
+    </button>
+
+    
+  
+  </div>

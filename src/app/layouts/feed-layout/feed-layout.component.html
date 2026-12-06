@@ -1,0 +1,36 @@
+<div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)_300px]">
+
+    <!-- LEFT -->
+    <div class="hidden lg:block">
+      <div class="sticky top-28">
+        <app-left-sidebar />
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="mx-auto w-full max-w-xl space-y-4 lg:max-w-none">
+
+      <!-- MOBILE MENU -->
+      <div class="lg:hidden">
+        <app-left-sidebar />
+      </div>
+       <!-- 👇 Should we add app-right-sidebar here for mobile? -->
+      <div class="lg:hidden">
+        <app-right-sidebar />
+      </div>
+      
+      <!-- CREATE POST (shared across all feed pages) -->
+      <app-create-post (postCreated)="onPostCreated($event)" />
+      <!-- CONTENT -->
+      <router-outlet></router-outlet>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="hidden lg:block">
+      <div class="sticky top-28">
+        <app-right-sidebar />
+      </div>
+    </div>
+
+  </div>

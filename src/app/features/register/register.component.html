@@ -1,0 +1,139 @@
+<div>
+
+    <!-- Tabs -->
+    <div class="mb-8 grid grid-cols-2 rounded-xl bg-soft p-1 text-sm font-semibold">
+      <a routerLink="/login"
+         class="py-2 text-center text-muted transition-colors hover:text-ink">
+        Login
+      </a>
+  
+      <a routerLink="/register"
+         class="rounded-lg bg-surface py-2 text-center text-ink shadow-sm">
+        Register
+      </a>
+    </div>
+  
+    <h2 class="font-display text-2xl font-bold text-ink">Create a new account</h2>
+    <p class="mt-1.5 text-sm text-muted">
+      It is quick and easy.
+    </p>
+  
+    <form [formGroup]="registerForm" (ngSubmit)="submitForm()" class="mt-6 space-y-4">
+
+        <!-- Full Name -->
+        <div>
+          <label class="mb-1.5 block text-[13px] font-medium text-ink">Full name</label>
+          <div  class="input-wrapper">
+            <i class="fa-solid fa-user input-icon"></i>
+            <input formControlName="name" type="text" placeholder="Full name" class="input-style" [class.input-error]="isInvalid('name')" />
+          </div>
+          @if (getError('name')) {
+              <p class="error-text">{{ getError('name') }}</p>
+          }
+        </div>
+      
+        <!-- Username -->
+        <div>
+          <label class="mb-1.5 block text-[13px] font-medium text-ink">Username</label>
+          <div  class="input-wrapper">
+            <i class="fa-solid fa-at input-icon"></i>
+            <input formControlName="username" type="text" placeholder="Username (optional)" class="input-style"  />
+          </div>
+        </div>
+      
+        <!-- Email -->
+        <div>
+          <label class="mb-1.5 block text-[13px] font-medium text-ink">Email address</label>
+          <div  class="input-wrapper">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input formControlName="email" type="email" placeholder="you@example.com" class="input-style" [class.input-error]="isInvalid('email')" />
+          </div>
+          @if (getError('email')) {
+              <p class="error-text">{{ getError('email') }}</p>
+            }
+        </div>
+
+        <!-- Gender + Date -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+          <!-- Gender -->
+          <div>
+            <label class="mb-1.5 block text-[13px] font-medium text-ink">Gender</label>
+            <div  class="input-wrapper">
+              <i class="fa-solid fa-venus-mars input-icon"></i>
+              <select formControlName="gender" class="input-style" [class.input-error]="isInvalid('gender')">
+                <option disabled selected hidden value="">Select gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+            @if (getError('gender')) {
+              <p class="error-text">{{ getError('gender') }}</p>
+            }
+          </div>
+
+          <!-- Date -->
+          <div>
+            <label class="mb-1.5 block text-[13px] font-medium text-ink">Date of birth</label>
+            <div  class="input-wrapper">
+              <i class="fa-solid fa-calendar input-icon"></i>
+              <input formControlName="dateOfBirth" type="date" class="input-style" [class.input-error]="isInvalid('dateOfBirth')" />
+            </div>
+            @if (getError('dateOfBirth')) {
+              <p class="error-text">{{ getError('dateOfBirth') }}</p>
+            }
+          </div>
+
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="mb-1.5 block text-[13px] font-medium text-ink">Password</label>
+          <div  class="input-wrapper">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input #password formControlName="password" type="password" placeholder="Create a strong password" class="input-style" [class.input-error]="isInvalid('password')"
+            />
+            <i 
+              [class.fa-eye] = "password.type === 'password' "
+              [class.fa-eye-slash]="password.type === 'text'"
+
+              class=" fa-solid absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted hover:text-ink"
+              (click)="togglePassword(password)"
+            ></i>
+          </div>
+          @if (getError('password')) {
+              <p class="error-text">{{ getError('password') }}</p>
+            }
+        </div>
+
+        <!-- Confirm -->
+        <div>
+          <label class="mb-1.5 block text-[13px] font-medium text-ink">Confirm password</label>
+          <div  class="input-wrapper">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input #confirmPassword formControlName="rePassword" type="password" placeholder="Repeat your password" class="input-style" [class.input-error]="isInvalid('rePassword') || passwordMismatch()"/>
+            <i 
+              [class.fa-eye]="confirmPassword.type === 'password'"
+              [class.fa-eye-slash]="confirmPassword.type === 'text'"
+              class=" fa-solid absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted hover:text-ink"
+              (click)="togglePassword(confirmPassword)"
+            ></i>
+          </div>
+          @if (getError('rePassword')) {
+              <p class="error-text">{{ getError('rePassword') }}</p>
+            }
+            
+            @if (passwordMismatch()) {
+              <p class="error-text">Passwords do not match.</p>
+            }
+        </div>
+      
+        <button class="btn-primary">Create New Account
+          @if (loading) {
+            <i class="fas fa-spinner animate-spin"></i>
+          }
+        </button>
+      
+      </form>
+  
+  </div>

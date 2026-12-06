@@ -1,0 +1,313 @@
+@if (isLoading()) {
+    <!-- Loading Spinner -->
+    <div class="flex justify-center items-center min-h-screen">
+      <i class="fa-solid fa-spinner fa-spin text-brand text-3xl"></i>
+    </div>
+  } @else {
+  
+  <div class="min-h-screen bg-bg">
+  
+    <!-- Back button (friend profile only) -->
+    @if (!isMyProfile()) {
+      <div class="container pt-4">
+        <a
+          routerLink="/feed"
+          class="inline-flex mb-2 border-brand items-center gap-2 text-sm font-semibold text-muted hover:text-brand transition-colors"
+        >
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          Back
+        </a>    
+      </div>
+    }
+  
+    <!-- ── COVER ── -->
+    <div class="relative w-full h-48 md:h-64 profile-cover overflow-hidden">
+  
+      @if (isMyProfile() && myProfile()?.cover) {
+        <img [src]="myProfile()!.cover" alt="Cover" class="w-full h-full object-cover" />
+      }
+      @if (!isMyProfile() && friendProfile()?.cover) {
+        <img [src]="friendProfile()!.cover" alt="Cover" class="w-full h-full object-cover" />
+      }
+  
+      <!-- Cover actions (my profile only) -->
+      @if (isMyProfile()) {
+        <div class="absolute top-3 right-3 flex items-center gap-2">
+  
+          @if (hasCover()) {
+            <!-- View Cover -->
+            <a
+              [href]="myProfile()?.cover"
+              target="_blank"
+              class="flex items-center gap-1.5 text-xs font-semibold text-white bg-black/40 hover:bg-black/60 backdrop-blur-sm rounded-lg px-3 py-1.5 transition cursor-pointer"
+            >
+              <i class="fa-solid fa-expand text-xs"></i>
+              View cover
+            </a>
+  
+            <!-- Change Cover -->
+            <button
+              (click)="coverInput.click()"
+              [disabled]="isUploadingCover()"
+              class="flex items-center gap-1.5 text-xs font-semibold text-white bg-black/40 hover:bg-black/60 backdrop-blur-sm rounded-lg px-3 py-1.5 transition cursor-pointer disabled:opacity-50"
+            >
+              @if (isUploadingCover()) {
+                <i class="fa-solid fa-spinner fa-spin text-xs"></i>
+              } @else {
+                <i class="fa-solid fa-camera text-xs"></i>
+              }
+              Change cover
+            </button>
+  
+            <!-- Remove Cover -->
+            <button
+              (click)="removeCover()"
+              [disabled]="isRemovingCover()"
+              class="flex items-center gap-1.5 text-xs font-semibold text-white bg-black/40 hover:bg-black/60 backdrop-blur-sm rounded-lg px-3 py-1.5 transition cursor-pointer disabled:opacity-50"
+            >
+              @if (isRemovingCover()) {
+                <i class="fa-solid fa-spinner fa-spin text-xs"></i>
+              } @else {
+                <i class="fa-solid fa-trash text-xs"></i>
+              }
+              Remove
+            </button>
+  
+          } @else {
+            <!-- Add Cover -->
+            <button
+              (click)="coverInput.click()"
+              [disabled]="isUploadingCover()"
+              class="flex items-center gap-1.5 text-xs font-semibold text-white bg-black/40 hover:bg-black/60 backdrop-blur-sm rounded-lg px-3 py-1.5 transition cursor-pointer disabled:opacity-50"
+            >
+              @if (isUploadingCover()) {
+                <i class="fa-solid fa-spinner fa-spin text-xs"></i>
+              } @else {
+                <i class="fa-solid fa-camera text-xs"></i>
+              }
+              Add cover
+            </button>
+          }
+  
+          <!-- Hidden cover input -->
+          <input
+            #coverInput
+            type="file"
+            accept="image/*"
+            class="hidden"
+            (change)="onCoverSelected($event)"
+          />
+  
+        </div>
+      }
+    </div>
+  
+    <!-- ── PROFILE CARD ── -->
+    <div class="container lg:px-30">
+      <div class="surface card p-5 -mt-6 relative z-10">
+  
+        <div class="flex flex-col md:flex-row md:items-start gap-4">
+  
+          <!-- Avatar -->
+          <div class="relative shrink-0 -mt-14 ml-4">
+            <img
+              #myImage
+              [src]="isMyProfile() ? myProfile()?.photo : friendProfile()?.photo"
+              alt="Profile photo"
+              class="w-20 h-20 rounded-full object-cover border-4 border-surface shadow"
+            />
+  
+            <!-- Photo action icons (my profile only) -->
+            @if (isMyProfile()) {
+
+              <!-- HOVER LAYER -->
+              <div
+                class="absolute inset-0 rounded-full bg-black/40
+                       flex items-center justify-center gap-2
+                       hover:opacity-100 opacity-0
+                       transition-all duration-300"
+              >
+          
+                <!-- PREVIEW -->
+                <a
+                  [href]="myProfile()?.photo"
+                  target="_blank"
+                  class="w-8 h-8 rounded-full bg-surface
+                         flex items-center justify-center"
+                >
+                  <i class="fa-solid fa-expand text-xs text-ink"></i>
+                </a>
+          
+                <!-- CHANGE -->
+                <button
+                  (click)="photoInput.click()"
+                  class="cursor-pointer w-8 h-8 rounded-full bg-surface
+                         flex items-center justify-center"
+                >
+                  <i class="fa-solid fa-camera text-xs text-ink"></i>
+                </button>
+          
+              </div>
+          
+              <input
+                #photoInput
+                type="file"
+                accept="image/*"
+                class="hidden"
+                (change)="onPhotoSelected($event)"
+              />
+          
+            }
+          </div>
+  
+          <!-- Name + username + badge -->
+          <div class="flex-1 mt-2 md:mt-0">
+  
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+  
+              <!-- Left: name info -->
+              <div>
+                <h2 class="text-lg font-bold text-ink">
+                  {{ isMyProfile() ? myProfile()?.name : friendProfile()?.name }}
+                </h2>
+                <p class="text-sm text-muted">
+                  @{{ isMyProfile() ? myProfile()?.username : friendProfile()?.username }}
+                </p>
+              </div>
+  
+              <!-- Right: Follow button (friend only) -->
+              @if (!isMyProfile()) {
+                <button
+                  (click)="toggleFollow()"
+                  [disabled]="isFollowLoading()"
+                  [class]="isFollowing()
+                    ? 'flex items-center gap-2 text-sm font-semibold text-muted border border-line rounded-xl px-4 py-2 hover:bg-surface-2 transition disabled:opacity-50 cursor-pointer'
+                    : 'flex items-center gap-2 text-sm font-semibold text-on-brand bg-brand rounded-xl px-4 py-2 hover:opacity-90 transition disabled:opacity-50 cursor-pointer'"
+                >
+                  @if (isFollowLoading()) {
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                  } @else if (isFollowing()) {
+                    <i class="fa-solid fa-check"></i>
+                  } @else {
+                    <i class="fa-solid fa-user-plus"></i>
+                  }
+                  {{ isFollowing() ? 'Following' : 'Follow' }}
+                </button>
+              }
+  
+            </div>
+  
+            <!-- Stats (my profile only) -->
+            @if (isMyProfile()) {
+              <div class="grid grid-cols-3 gap-3 mt-4">
+                <div class="border border-line rounded-xl p-3 text-center">
+                  <p class="text-xs font-semibold text-muted uppercase tracking-wide">Followers</p>
+                  <p class="text-xl font-bold text-ink mt-1">{{ myProfile()?.followersCount ?? 0 }}</p>
+                </div>
+                <div class="border border-line rounded-xl p-3 text-center">
+                  <p class="text-xs font-semibold text-muted uppercase tracking-wide">Following</p>
+                  <p class="text-xl font-bold text-ink mt-1">{{ myProfile()?.followingCount ?? 0 }}</p>
+                </div>
+                <div class="border border-line rounded-xl p-3 text-center">
+                  <p class="text-xs font-semibold text-muted uppercase tracking-wide">Bookmarks</p>
+                  <p class="text-xl font-bold text-ink mt-1">{{ myProfile()?.bookmarksCount ?? 0 }}</p>
+                </div>
+              </div>
+            }
+  
+          </div>
+  
+        </div>
+  
+        <!-- About + My Posts/Saved counts (my profile only) -->
+        @if (isMyProfile()) {
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+  
+            <!-- About -->
+            <div class="border border-line rounded-xl p-4">
+              <p class="text-sm font-bold text-ink mb-3">About</p>
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 text-sm text-muted">
+                  <i class="fa-regular fa-envelope text-brand"></i>
+                  {{ myProfile()?.email }}
+                </div>
+              </div>
+            </div>
+  
+            <!-- My Posts + Saved counts -->
+            <div class="flex flex-col gap-3">
+              <div class="border border-line rounded-xl p-4">
+                <p class="text-xs font-bold text-muted uppercase tracking-wide">My Posts</p>
+                <p class="text-2xl font-bold text-ink mt-1">{{ myPostsCount() }}</p>
+              </div>
+              <div class="border border-line rounded-xl p-4">
+                <p class="text-xs font-bold text-muted uppercase tracking-wide">Saved Posts</p>
+                <p class="text-2xl font-bold text-ink mt-1">{{ myProfile()?.bookmarksCount ?? 0 }}</p>
+              </div>
+            </div>
+  
+          </div>
+        }
+  
+      </div>
+    </div>
+  
+    <!-- ── TABS + POSTS ── -->
+    <div class="container lg:px-30 mt-4 pb-8">
+  
+      <!-- Tabs (my profile only) -->
+      @if (isMyProfile()) {
+        <div class="surface card px-4 py-3 flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+  
+            <button
+              (click)="onTabChange('posts')"
+              [class]="activeTab() === 'posts'
+                ? 'flex items-center gap-2 text-sm font-semibold text-brand bg-brand-soft rounded-xl px-4 py-2 cursor-pointer'
+                : 'flex items-center gap-2 text-sm font-semibold text-muted hover:bg-surface-2 rounded-xl px-4 py-2 transition cursor-pointer'"
+            >
+              <i class="fa-regular fa-file-lines"></i>
+              My Posts
+            </button>
+  
+            <button
+              (click)="onTabChange('saved')"
+              [class]="activeTab() === 'saved'
+                ? 'flex items-center gap-2 text-sm font-semibold text-brand bg-brand-soft rounded-xl px-4 py-2 cursor-pointer'
+                : 'flex items-center gap-2 text-sm font-semibold text-muted hover:bg-surface-2 rounded-xl px-4 py-2 transition cursor-pointer'"
+            >
+              <i class="fa-regular fa-bookmark"></i>
+              Saved
+            </button>
+  
+          </div>
+  
+          <!-- Post count badge -->
+          <span class="bg-brand-soft text-brand text-xs font-bold px-2.5 py-1 rounded-full">
+            {{ activeTab() === 'posts' ? myPostsCount() : myProfile()?.bookmarksCount ?? 0 }}
+          </span>
+        </div>
+      }
+  
+      <!-- Posts list -->
+      <div class="space-y-4">
+        @if (posts().length > 0) {
+          @for (post of posts(); track post._id) {
+            <app-post-card
+              [post]="post"
+              (like)="toggleLike(post)"
+              (save)="toggleSave(post)"
+            />
+          }
+        } @else {
+          <div class="surface card p-8 text-center text-muted text-sm">
+            No posts yet.
+          </div>
+        }
+      </div>
+  
+    </div>
+  
+  </div>
+  
+  } <!-- end isLoading -->

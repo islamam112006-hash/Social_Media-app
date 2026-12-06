@@ -1,0 +1,24 @@
+<div class="surface card my-2 overflow-hidden transition-shadow hover:shadow-[var(--shadow-pop)]">
+
+    <!-- HEADER -->
+    <app-post-header [post]="post" />
+  
+    <!-- CONTENT -->
+    <app-post-content [post]="post" />
+  
+    <!-- STATS -->
+    <app-post-stats [post]="post" />
+  
+    <!-- ACTIONS -->
+    <app-post-actions
+      [post]="post"
+      (like)="like.emit(post)"
+      (save)="save.emit(post)"
+      (comment)="toggleComments()"
+    />
+
+    @if (showComments) {
+      <app-comments-section [post]="post" />
+    }
+  
+  </div>
