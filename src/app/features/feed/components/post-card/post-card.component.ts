@@ -19,12 +19,12 @@ import { CommentsSectionComponent } from './comments-section/comments-section.co
 })
 export class PostCardComponent {
   @Input({ required: true }) post!: Post;
-  @Output() like = new EventEmitter<Post>();
-  @Output() save = new EventEmitter<Post>();
+  @Output() likeRequested = new EventEmitter<Post>();
+  @Output() saveRequested = new EventEmitter<Post>();
 
-  showComments = false;
+  isCommentsSectionVisible = false;
 
-  toggleComments(): void {
-    this.showComments = !this.showComments;
+  toggleCommentsSection(): void {
+    this.isCommentsSectionVisible = !this.isCommentsSectionVisible;
   }
 }

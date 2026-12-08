@@ -37,8 +37,8 @@
       @if (!isLoading() && post()) {
         <app-post-card
           [post]="post()!"
-          (like)="toggleLike($event)"
-          (save)="toggleSave($event)"
+          (likeRequested)="toggleLike($event)"
+          (saveRequested)="toggleSave($event)"
         />
       }
   

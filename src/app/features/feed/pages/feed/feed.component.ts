@@ -17,16 +17,18 @@ export class FeedComponent implements OnInit {
   private readonly postsService = inject(PostsService)
   private readonly postStateService = inject(PostStateService);
   private readonly postActionsService = inject(PostActionsService)
-  posts: Post[] = []
+  feedPosts: Post[] = []
 
   constructor() {
     // React to new posts from the layout
     effect(() => {
       const latestPublishedPost = this.postStateService.latestPublishedPost();
       if (latestPublishedPost) {
-        const exists = this.posts.some(p => p._id === latestPublishedPost._id);
-        if (!exists) {
-          this.posts.unshift(latestPublishedPost);
+        const isPostAlreadyInFeed = this.feedPosts.some(
+          existingPost => existingPost._id === latestPublishedPost._id
+        );
+        if (!isPostAlreadyInFeed) {
+          this.feedPosts.unshift(latestPublishedPost);
         }
       }
     });
@@ -41,25 +43,25 @@ export class FeedComponent implements OnInit {
       {
         next : (res)=>{
           console.log(res)
-          this.posts = res.data.posts
+          this.feedPosts = res.data.posts
         },
         error : (err)=>{
           console.log(err)
         }, 
         complete : ()=>{
-          this.posts = this.postActionsService.applyCurrentUserLikeState(this.posts);
+          this.feedPosts = this.postActionsService.applyCurrentUserLikeState(this.feedPosts);
         }
       }
     )
   }
 
-  toggleLike(post: Post): void {
+  togglePostLike(post: Post): void {
     this.postActionsService.toggleLike(post).subscribe({
       error: (err) => console.log(err),
     });
   }
 
-  toggleSave(post: Post): void {
+  togglePostSave(post: Post): void {
     this.postActionsService.toggleSave(post).subscribe({
       error: (err) => console.log(err),
     });

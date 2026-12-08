@@ -12,12 +12,12 @@
     <!-- ACTIONS -->
     <app-post-actions
       [post]="post"
-      (like)="like.emit(post)"
-      (save)="save.emit(post)"
-      (comment)="toggleComments()"
+      (like)="likeRequested.emit(post)"
+      (save)="saveRequested.emit(post)"
+      (comment)="toggleCommentsSection()"
     />
 
-    @if (showComments) {
+    @if (isCommentsSectionVisible) {
       <app-comments-section [post]="post" />
     }
   
