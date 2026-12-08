@@ -8,25 +8,25 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './left-sidebar.component.css',
 })
 export class LeftSidebarComponent {
-  menuItems = [
+  navigationItems = [
     {
-      title: 'Feed',
-      icon: 'fa-regular fa-newspaper',
+      label: 'Feed',
+      iconClass: 'fa-regular fa-newspaper',
       route: '/feed'
     },
     {
-      title: 'My Posts',
-      icon: 'fa-solid fa-code-branch',
+      label: 'My Posts',
+      iconClass: 'fa-solid fa-code-branch',
       route: '/feed/my-posts'
     },
     {
-      title: 'Community',
-      icon: 'fa-solid fa-users',
+      label: 'Community',
+      iconClass: 'fa-solid fa-users',
       route: '/feed/community'
     },
     {
-      title: 'Saved',
-      icon: 'fa-regular fa-bookmark',
+      label: 'Saved',
+      iconClass: 'fa-regular fa-bookmark',
       route: '/feed/saved'
     }
   ];
