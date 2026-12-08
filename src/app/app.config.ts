@@ -9,6 +9,7 @@ import { provideToastr } from 'ngx-toastr';
 import { errorInterceptor } from './core/interceptors/error-interceptor';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { loadingInterceptor } from './core/interceptors/loading-interceptor';
+import { cacheInterceptor } from './core/interceptors/cache-interceptor';
 
 export const applicationConfig: ApplicationConfig = {
   providers: [
@@ -17,6 +18,7 @@ export const applicationConfig: ApplicationConfig = {
     provideRouter(appRoutes,withInMemoryScrolling({scrollPositionRestoration:"top"}) , withViewTransitions(),withHashLocation()),
     provideHttpClient(withFetch(),withInterceptors([
       authInterceptor,  // runs first → adds token
+      cacheInterceptor, // serves cached GET responses, refreshes in background
       errorInterceptor,
       loadingInterceptor
     ])) ,

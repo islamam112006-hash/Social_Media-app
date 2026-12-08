@@ -43,4 +43,11 @@ export class PostsService {
   }
   
 
+  sharePost(postId: string, sharePayload: FormData): Observable<any> {
+    return this.http.post(environment.baseUrl + `/posts/${postId}/share`, sharePayload)
+  }
+  updatePost(postId: string, postPayload: FormData): Observable<any> {
+    return this.http.put(environment.baseUrl + `/posts/${postId}`, postPayload)
+  }
+
 }

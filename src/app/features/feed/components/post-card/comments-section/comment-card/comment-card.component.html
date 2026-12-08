@@ -15,7 +15,36 @@
         <p class="text-xs text-muted mb-1">
           @{{ comment.commentCreator.username }} · {{ comment.createdAt | timeAgo }}
         </p>
-        <p class="text-sm text-ink break-words">{{ comment.content }}</p>
+        @if (isEditing()) {
+          <div class="mt-1">
+            <textarea
+              [ngModel]="editText()"
+              (ngModelChange)="editText.set($event)"
+              rows="2"
+              class="w-full resize-none rounded-lg border border-line bg-surface p-2 text-sm text-ink outline-none focus:border-brand"
+            ></textarea>
+            <div class="mt-2 flex items-center gap-2">
+              <button
+                (click)="saveEdit()"
+                [disabled]="isSavingEdit() || !editText().trim()"
+                class="rounded-full bg-brand px-3 py-1 text-xs font-bold text-on-brand cursor-pointer disabled:opacity-50"
+              >
+                @if (isSavingEdit()) {
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+                }
+                Save
+              </button>
+              <button
+                (click)="cancelEditing()"
+                class="rounded-full border border-line px-3 py-1 text-xs text-muted cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        } @else {
+          <p class="text-sm text-ink break-words">{{ comment.content }}</p>
+        }
       </div>
   
       <!-- Actions Row -->
@@ -59,6 +88,13 @@
   
             @if (isCommentActionsMenuOpen()) {
               <div class="absolute right-0 top-6 w-32 bg-surface border border-line rounded-xl shadow-md p-1 z-20">
+                <button
+                  (click)="startEditing()"
+                  class="w-full text-left px-3 py-2 text-xs text-muted hover:bg-surface-2 rounded-lg cursor-pointer"
+                >
+                  <i class="fa-solid fa-pen text-xs mr-1"></i>
+                  Edit
+                </button>
                 <button
                   (click)="requestCommentDeletion()"
                   class="w-full text-left px-3 py-2 text-xs text-like hover:bg-surface-2 rounded-lg cursor-pointer"

@@ -39,27 +39,33 @@
   
     </div>
   
-    <!-- MENU -->
-    <button class=" cursor-pointer text-muted transition hover:text-ink " (click)="togglePostActionsMenu()">
-      
-      <i class="fa-solid fa-ellipsis"></i>
-      @if(isPostActionsMenuOpen) {
+    <!-- MENU (only on my own posts) -->
+    @if (isMyPost) {
+      <button class=" cursor-pointer text-muted transition hover:text-ink " (click)="togglePostActionsMenu()">
 
-        <div class="surface absolute right-4 top-14 z-20 w-40 rounded-xl p-2 shadow-[var(--shadow-pop)]">
-      
-          <button class="w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-muted transition hover:bg-surface-2 hover:text-ink">
-            Edit Post
-          </button>
-      
-          <button class="w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-like transition hover:bg-like/10">
-            Delete Post
-          </button>
-      
-        </div>
-      
-      }
-    </button>
+        <i class="fa-solid fa-ellipsis"></i>
 
-    
-  
+        @if (isPostActionsMenuOpen) {
+
+          <div class="surface absolute right-4 top-14 z-20 w-40 rounded-xl p-2 shadow-[var(--shadow-pop)]">
+
+            <button
+              (click)="requestEdit()"
+              class="w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-muted transition hover:bg-surface-2 hover:text-ink">
+              Edit Post
+            </button>
+
+            <button
+              (click)="requestDelete()"
+              class="w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-like transition hover:bg-like/10">
+              Delete Post
+            </button>
+
+          </div>
+
+        }
+
+      </button>
+    }
+
   </div>

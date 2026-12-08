@@ -8,6 +8,11 @@ import { finalize } from 'rxjs';
 let activeRequests = 0;
 
 export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
+  // background refreshes should not flash the spinner
+  if (req.headers.has('X-Silent-Loading')) {
+    return next(req.clone({ headers: req.headers.delete('X-Silent-Loading') }));
+  }
+
   const spinner = inject(NgxSpinnerService);
 
   // show spinner on first request

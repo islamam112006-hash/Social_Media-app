@@ -38,6 +38,11 @@ export class CommentCardComponent implements OnInit {
   // Menu
   isCommentActionsMenuOpen = signal(false);
 
+  // Edit state
+  isEditing = signal(false);
+  editText = signal('');
+  isSavingEdit = signal(false);
+
   ngOnInit(): void {
     this.commentLikesCount.set(this.comment.likes?.length ?? 0);
     this.isCommentLiked.set(this.comment.likes?.includes(this.currentUserId) ?? false);
@@ -136,6 +141,38 @@ export class CommentCardComponent implements OnInit {
         this.commentLikesCount.update(currentLikesCount =>
           wasLiked ? currentLikesCount + 1 : currentLikesCount - 1
         );
+      },
+    });
+  }
+
+  // ── EDIT ─────────────────────────────────────────────────
+  startEditing(): void {
+    this.isCommentActionsMenuOpen.set(false);
+    this.editText.set(this.comment.content ?? '');
+    this.isEditing.set(true);
+  }
+
+  cancelEditing(): void {
+    this.isEditing.set(false);
+  }
+
+  saveEdit(): void {
+    const content = this.editText().trim();
+    if (!content || this.isSavingEdit()) return;
+
+    this.isSavingEdit.set(true);
+    const formData = new FormData();
+    formData.append('content', content);
+
+    this.commentsService.updateComment(this.postId, this.comment._id, formData).subscribe({
+      next: (res) => {
+        this.comment.content = res?.data?.comment?.content ?? content;
+        this.isSavingEdit.set(false);
+        this.isEditing.set(false);
+      },
+      error: (err) => {
+        console.log(err);
+        this.isSavingEdit.set(false);
       },
     });
   }

@@ -1,24 +1,79 @@
-<div class="surface card my-2 overflow-hidden transition-shadow hover:shadow-[var(--shadow-pop)]">
+@if (!isDeleted) {
+
+  <div class="surface card my-2 overflow-hidden transition-shadow hover:shadow-[var(--shadow-pop)]">
 
     <!-- HEADER -->
-    <app-post-header [post]="post" />
-  
+    <app-post-header
+      [post]="post"
+      (editRequested)="openEditModal()"
+      (deleteRequested)="deletePost()"
+    />
+
     <!-- CONTENT -->
     <app-post-content [post]="post" />
-  
+
     <!-- STATS -->
     <app-post-stats [post]="post" />
-  
+
     <!-- ACTIONS -->
     <app-post-actions
       [post]="post"
       (like)="likeRequested.emit(post)"
       (save)="saveRequested.emit(post)"
       (comment)="toggleCommentsSection()"
+      (share)="openShareModal()"
     />
 
     @if (isCommentsSectionVisible) {
       <app-comments-section [post]="post" />
     }
-  
+
   </div>
+
+  @if (isShareModalVisible) {
+    <app-share-modal
+      [post]="post"
+      (closed)="closeShareModal()"
+      (shared)="onPostShared()"
+    />
+  }
+
+  <!-- EDIT POST MODAL -->
+  @if (isEditModalVisible) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" (click)="closeEditModal()">
+      <div class="surface card w-full max-w-lg overflow-hidden rounded-2xl" (click)="$event.stopPropagation()">
+
+        <div class="flex items-center justify-between border-b border-line px-5 py-4">
+          <h3 class="text-base font-bold text-ink">Edit post</h3>
+          <button (click)="closeEditModal()" class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="px-5 py-4">
+          <textarea
+            [ngModel]="editBody"
+            (ngModelChange)="editBody = $event"
+            rows="4"
+            placeholder="What do you want to say?"
+            class="w-full resize-none rounded-xl border border-line bg-surface-2 p-3 text-sm text-ink outline-none placeholder:text-muted focus:border-brand"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 border-t border-line px-5 py-3">
+          <button (click)="closeEditModal()" class="cursor-pointer rounded-full border border-line px-4 py-2 text-sm text-muted transition hover:text-ink">
+            Cancel
+          </button>
+          <button (click)="saveEdit()" [disabled]="isSavingEdit || !editBody.trim()" class="flex cursor-pointer items-center gap-2 rounded-full bg-brand px-5 py-2 text-sm font-bold text-on-brand transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">
+            @if (isSavingEdit) {
+              <i class="fa-solid fa-spinner fa-spin"></i>
+            }
+            Save changes
+          </button>
+        </div>
+
+      </div>
+    </div>
+  }
+
+}
