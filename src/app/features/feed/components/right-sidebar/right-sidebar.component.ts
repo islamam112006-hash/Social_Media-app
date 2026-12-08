@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Friend, FriendCardComponent } from './friend-card/friend-card.component';
+import { FriendCardComponent } from './friend-card/friend-card.component';
 import { RouterLink } from '@angular/router';
 import { UsersService } from '../../../../core/services/users.service';
 import { SuggestedUser } from '../../../../core/models/suggestions.interface';

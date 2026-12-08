@@ -13,58 +13,58 @@ import { Router } from '@angular/router';
   styleUrl: './change-password.component.css',
 })
 export class ChangePasswordComponent {
-  private fb = inject(FormBuilder)
+  private formBuilder = inject(FormBuilder)
   private validationService = inject(ValidationService)
-  private authenticationService = inject(AuthService)
+  private authService = inject(AuthService)
   private router = inject(Router)
 
-  loading:boolean = false
-  passwordChanged:boolean = false
-  errMessage: string = ''
-  changePasswordSubscribe : Subscription = new Subscription()
+  isSubmittingPasswordChange: boolean = false
+  isPasswordChangeComplete: boolean = false
+  errorMessage: string = ''
+  passwordChangeSubscription: Subscription = new Subscription()
   
   // form Builder
-  changePasswordForm = this.fb.nonNullable.group({
+  changePasswordForm = this.formBuilder.nonNullable.group({
     password : ["", [Validators.required]],
     newPassword : ["",[Validators.required,Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/)]],
     confirmPassword: ["",[Validators.required]]
   },{validators:this.passwordMatchValidator,updateOn:'change'})
 
   // action Taken 
-  submitForm()
+  submitPasswordChange(): void
   {
     console.log(this.changePasswordForm)
-    this.loading = true
+    this.isSubmittingPasswordChange = true
     if (this.changePasswordForm.invalid) {
       this.changePasswordForm.markAllAsTouched();
-      this.loading = false;
+      this.isSubmittingPasswordChange = false;
       return;
     }
 
     // if the form is valid, make sure to stop the previous request and make a new one 
-    this.changePasswordSubscribe.unsubscribe();
+    this.passwordChangeSubscription.unsubscribe();
 
     console.log(this.changePasswordForm.value)
-    const formValue = this.changePasswordForm.value;
-    const request = {
-      password: formValue.password,
-      newPassword: formValue.newPassword
+    const passwordFormValues = this.changePasswordForm.value;
+    const passwordChangePayload = {
+      password: passwordFormValues.password,
+      newPassword: passwordFormValues.newPassword
     };
 
-    this.changePasswordSubscribe = this.authenticationService.changePassword(request).subscribe({
+    this.passwordChangeSubscription = this.authService.changePassword(passwordChangePayload).subscribe({
       next: (res)=> {
         console.log(res)
 
       },
       error : (err : HttpErrorResponse )=>{
-        this.loading = false
-        this.errMessage = err.error.message
+        this.isSubmittingPasswordChange = false
+        this.errorMessage = err.error.message
         console.log(err.error.message)
       },
       complete:()=>{
-        this.loading = false
-        this.passwordChanged = true;
-        this.errMessage = ''
+        this.isSubmittingPasswordChange = false
+        this.isPasswordChangeComplete = true;
+        this.errorMessage = ''
       }
     })
 
@@ -72,11 +72,11 @@ export class ChangePasswordComponent {
   }
 
 
-  togglePassword(element:HTMLInputElement) {
-    if(element.type === "password")
-      element.type = "text"
+  togglePasswordVisibility(passwordInput: HTMLInputElement): void {
+    if(passwordInput.type === "password")
+      passwordInput.type = "text"
     else{
-      element.type = "password"
+      passwordInput.type = "password"
     }
   }
   
@@ -92,13 +92,13 @@ export class ChangePasswordComponent {
 
 
   passwordMatchValidator(group: AbstractControl): ValidationErrors | null {
-    const password = group.get('newPassword')?.value;
-    const confirm = group.get('confirmPassword')?.value;
+    const newPasswordValue = group.get('newPassword')?.value;
+    const confirmationPasswordValue = group.get('confirmPassword')?.value;
   
-    if (!confirm) return null;
+    if (!confirmationPasswordValue) return null;
   
     // to do : set control error 
-    if(password === confirm)
+    if(newPasswordValue === confirmationPasswordValue)
     {
       group.get('confirmPassword')?.setErrors(null)
       return null ; 

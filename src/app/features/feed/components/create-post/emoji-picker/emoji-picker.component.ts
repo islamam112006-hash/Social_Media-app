@@ -13,9 +13,9 @@ export interface EmojiCategory {
 export class EmojiPickerComponent {
   @Output() emojiSelected = new EventEmitter<string>();
 
-  searchQuery = signal('');
+  emojiSearchQuery = signal('');
 
-  categories: EmojiCategory[] = [
+  emojiCategories: EmojiCategory[] = [
     {
       label: 'Frequently Used',
       icon: '🕐',
@@ -89,32 +89,34 @@ export class EmojiPickerComponent {
     },
   ];
 
-  activeCategory = signal(0);
+  selectedCategoryIndex = signal(0);
 
   get filteredEmojis(): string[] {
-    const q = this.searchQuery().toLowerCase().trim();
-    if (!q) return [];
+    const searchTerm = this.emojiSearchQuery().toLowerCase().trim();
+    if (!searchTerm) return [];
     // simple filter across all emojis
-    return this.categories.flatMap(c => c.emojis).filter((_, i) => i < 50);
+    return this.emojiCategories
+      .flatMap(category => category.emojis)
+      .filter((emoji, emojiIndex) => emojiIndex < 50);
   }
 
-  get displayCategories(): EmojiCategory[] {
-    const q = this.searchQuery().trim();
-    if (q) {
+  get visibleEmojiCategories(): EmojiCategory[] {
+    const searchTerm = this.emojiSearchQuery().trim();
+    if (searchTerm) {
       return [{
         label: 'Search Results',
         icon: '🔍',
-        emojis: this.categories.flatMap(c => c.emojis).slice(0, 50),
+        emojis: this.emojiCategories.flatMap(category => category.emojis).slice(0, 50),
       }];
     }
-    return this.categories;
+    return this.emojiCategories;
   }
 
   selectEmoji(emoji: string): void {
     this.emojiSelected.emit(emoji);
   }
 
-  setCategory(index: number): void {
-    this.activeCategory.set(index);
+  selectCategory(categoryIndex: number): void {
+    this.selectedCategoryIndex.set(categoryIndex);
   }
 }

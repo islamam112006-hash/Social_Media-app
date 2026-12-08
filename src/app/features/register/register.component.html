@@ -18,7 +18,7 @@
       It is quick and easy.
     </p>
   
-    <form [formGroup]="registerForm" (ngSubmit)="submitForm()" class="mt-6 space-y-4">
+    <form [formGroup]="registerForm" (ngSubmit)="submitRegistrationForm()" class="mt-6 space-y-4">
 
         <!-- Full Name -->
         <div>
@@ -91,14 +91,14 @@
           <label class="mb-1.5 block text-[13px] font-medium text-ink">Password</label>
           <div  class="input-wrapper">
             <i class="fa-solid fa-lock input-icon"></i>
-            <input #password formControlName="password" type="password" placeholder="Create a strong password" class="input-style" [class.input-error]="isInvalid('password')"
+            <input #passwordInput formControlName="password" type="password" placeholder="Create a strong password" class="input-style" [class.input-error]="isInvalid('password')"
             />
             <i 
-              [class.fa-eye] = "password.type === 'password' "
-              [class.fa-eye-slash]="password.type === 'text'"
+              [class.fa-eye] = "passwordInput.type === 'password' "
+              [class.fa-eye-slash]="passwordInput.type === 'text'"
 
               class=" fa-solid absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted hover:text-ink"
-              (click)="togglePassword(password)"
+              (click)="togglePasswordVisibility(passwordInput)"
             ></i>
           </div>
           @if (getError('password')) {
@@ -111,25 +111,25 @@
           <label class="mb-1.5 block text-[13px] font-medium text-ink">Confirm password</label>
           <div  class="input-wrapper">
             <i class="fa-solid fa-lock input-icon"></i>
-            <input #confirmPassword formControlName="rePassword" type="password" placeholder="Repeat your password" class="input-style" [class.input-error]="isInvalid('rePassword') || passwordMismatch()"/>
+            <input #confirmationPasswordInput formControlName="rePassword" type="password" placeholder="Repeat your password" class="input-style" [class.input-error]="isInvalid('rePassword') || hasPasswordMismatch()"/>
             <i 
-              [class.fa-eye]="confirmPassword.type === 'password'"
-              [class.fa-eye-slash]="confirmPassword.type === 'text'"
+              [class.fa-eye]="confirmationPasswordInput.type === 'password'"
+              [class.fa-eye-slash]="confirmationPasswordInput.type === 'text'"
               class=" fa-solid absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted hover:text-ink"
-              (click)="togglePassword(confirmPassword)"
+              (click)="togglePasswordVisibility(confirmationPasswordInput)"
             ></i>
           </div>
           @if (getError('rePassword')) {
               <p class="error-text">{{ getError('rePassword') }}</p>
             }
             
-            @if (passwordMismatch()) {
+            @if (hasPasswordMismatch()) {
               <p class="error-text">Passwords do not match.</p>
             }
         </div>
       
         <button class="btn-primary">Create New Account
-          @if (loading) {
+          @if (isSubmittingRegistration) {
             <i class="fas fa-spinner animate-spin"></i>
           }
         </button>

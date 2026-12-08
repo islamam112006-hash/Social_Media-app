@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { EmojiPickerComponent } from './emoji-picker/emoji-picker.component';
 import { PostsService } from '../../../../core/services/posts.service';
 
-interface UserData {
+interface CurrentUserData {
   _id: string;
   name: string;
   username: string;
@@ -24,18 +24,18 @@ export class CreatePostComponent {
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   // User
-  userData = signal<UserData | null>(null);
+  currentUser = signal<CurrentUserData | null>(null);
 
   // Form state
-  body = signal('');
-  privacy = signal<'public' | 'following' | 'only_me'>('public');
-  selectedImage = signal<File | null>(null);
-  imagePreview = signal<string | null>(null);
+  postBody = signal('');
+  postPrivacy = signal<'public' | 'following' | 'only_me'>('public');
+  selectedPostImage = signal<File | null>(null);
+  postImagePreview = signal<string | null>(null);
 
   // UI state
-  showPrivacyDropdown = signal(false);
-  showEmojiPicker = signal(false);
-  isLoading = signal(false);
+  isPrivacyDropdownOpen = signal(false);
+  isEmojiPickerOpen = signal(false);
+  isPublishingPost = signal(false);
 
   readonly privacyOptions = [
     { value: 'public',    label: 'Public',    icon: 'fa-globe' },
@@ -43,82 +43,86 @@ export class CreatePostComponent {
     { value: 'only_me',    label: 'Only me',   icon: 'fa-lock' },
   ] as const;
 
-  toggleEmojiPicker(): void {
-    this.showEmojiPicker.update(v => !v);
+  toggleEmojiPickerVisibility(): void {
+    this.isEmojiPickerOpen.update(isOpen => !isOpen);
   }
   
-  togglePrivacyDropdown(): void {
-    this.showPrivacyDropdown.update(v => !v);
+  togglePrivacyDropdownVisibility(): void {
+    this.isPrivacyDropdownOpen.update(isOpen => !isOpen);
   }
-  get currentPrivacy() {
-    return this.privacyOptions.find(o => o.value === this.privacy()) ?? this.privacyOptions[0];
+  get selectedPrivacyOption() {
+    return this.privacyOptions.find(
+      privacyOption => privacyOption.value === this.postPrivacy()
+    ) ?? this.privacyOptions[0];
   }
 
-  get canPost(): boolean {
-    return this.body().trim().length > 0 || this.selectedImage() !== null;
+  get canPublishPost(): boolean {
+    return this.postBody().trim().length > 0 || this.selectedPostImage() !== null;
   }
 
   ngOnInit(): void {
-    const raw = localStorage.getItem('user');
-    if (raw) this.userData.set(JSON.parse(raw));
+    const serializedCurrentUser = localStorage.getItem('user');
+    if (serializedCurrentUser) {
+      this.currentUser.set(JSON.parse(serializedCurrentUser));
+    }
   }
 
-  onPrivacySelect(value: 'public' | 'following' | 'only_me'): void {
-    this.privacy.set(value);
-    this.showPrivacyDropdown.set(false);
+  selectPostPrivacy(privacyOptionValue: 'public' | 'following' | 'only_me'): void {
+    this.postPrivacy.set(privacyOptionValue);
+    this.isPrivacyDropdownOpen.set(false);
   }
 
-  onEmojiSelect(emoji: string): void {
-    this.body.update(v => v + emoji);
-    this.showEmojiPicker.set(false);
+  appendEmojiToPost(emoji: string): void {
+    this.postBody.update(currentPostBody => currentPostBody + emoji);
+    this.isEmojiPickerOpen.set(false);
   }
 
-  onFileSelected(event: Event): void {
-    const file = (event.target as HTMLInputElement).files?.[0];
-    if (!file) return;
-    this.selectedImage.set(file);
-    const reader = new FileReader();
-    reader.onload = () => this.imagePreview.set(reader.result as string);
-    reader.readAsDataURL(file);
+  onPostImageSelected(event: Event): void {
+    const selectedImageFile = (event.target as HTMLInputElement).files?.[0];
+    if (!selectedImageFile) return;
+    this.selectedPostImage.set(selectedImageFile);
+    const fileReader = new FileReader();
+    fileReader.onload = () => this.postImagePreview.set(fileReader.result as string);
+    fileReader.readAsDataURL(selectedImageFile);
   }
 
-  removeImage(): void {
-    this.selectedImage.set(null);
-    this.imagePreview.set(null);
+  removeSelectedPostImage(): void {
+    this.selectedPostImage.set(null);
+    this.postImagePreview.set(null);
     this.fileInput.nativeElement.value = '';
   }
 
-  onPost(): void {
-    if (!this.canPost || this.isLoading()) return;
+  publishPost(): void {
+    if (!this.canPublishPost || this.isPublishingPost()) return;
 
     const formData = new FormData();
-    formData.append('body', this.body());
-    formData.append('privacy', this.privacy());
-    if (this.selectedImage()) {
-      formData.append('image', this.selectedImage()!);
+    formData.append('body', this.postBody());
+    formData.append('privacy', this.postPrivacy());
+    if (this.selectedPostImage()) {
+      formData.append('image', this.selectedPostImage()!);
     }
 
-    this.isLoading.set(true);
+    this.isPublishingPost.set(true);
     this.postsService.publishPost(formData).subscribe({
       next: (res) => {
         this.postCreated.emit(res.data.post);
-        this.resetForm();
-        this.isLoading.set(false);
+        this.resetPostComposer();
+        this.isPublishingPost.set(false);
       },
       error: (err) => {
         console.log(err);
-        this.isLoading.set(false);
+        this.isPublishingPost.set(false);
       },
     });
   }
 
-  private resetForm(): void {
-    this.body.set('');
-    this.selectedImage.set(null);
-    this.imagePreview.set(null);
-    this.privacy.set('public');
-    this.showEmojiPicker.set(false);
-    this.showPrivacyDropdown.set(false);
+  private resetPostComposer(): void {
+    this.postBody.set('');
+    this.selectedPostImage.set(null);
+    this.postImagePreview.set(null);
+    this.postPrivacy.set('public');
+    this.isEmojiPickerOpen.set(false);
+    this.isPrivacyDropdownOpen.set(false);
     if (this.fileInput?.nativeElement) {
       this.fileInput.nativeElement.value = '';
     }

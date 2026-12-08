@@ -5,33 +5,33 @@
   
       <!-- Avatar -->
       <img
-        [src]="userData()?.photo || 'imgs/default-profile.png'"
-        [alt]="userData()?.name"
+        [src]="currentUser()?.photo || 'imgs/default-profile.png'"
+        [alt]="currentUser()?.name"
         class="avatar h-11 w-11 shrink-0 rounded-full object-cover"
       />
   
       <!-- Name + Privacy -->
       <div class="flex flex-col gap-1">
-        <span class="text-sm font-bold text-ink">{{ userData()?.name }}</span>
+        <span class="text-sm font-bold text-ink">{{ currentUser()?.name }}</span>
   
         <!-- Privacy Dropdown Trigger -->
         <div class="relative">
           <button
-            (click)="togglePrivacyDropdown()"
+            (click)="togglePrivacyDropdownVisibility()"
             class="flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-surface-2 px-2.5 py-1 text-xs text-muted transition hover:text-ink"
           >
-            <i [class]="'fa-solid ' + currentPrivacy.icon + ' text-xs'"></i>
-            {{ currentPrivacy.label }}
+            <i [class]="'fa-solid ' + selectedPrivacyOption.icon + ' text-xs'"></i>
+            {{ selectedPrivacyOption.label }}
             <i class="fa-solid fa-chevron-down text-[10px]"></i>
           </button>
   
           <!-- Dropdown -->
-          @if (showPrivacyDropdown()) {
+          @if (isPrivacyDropdownOpen()) {
             <div class="surface absolute left-0 top-full z-10 mt-1 w-36 overflow-hidden rounded-xl shadow-[var(--shadow-pop)]">
               @for (option of privacyOptions; track option.value) {
                 <button
-                  (click)="onPrivacySelect(option.value)"
-                  [class]="privacy() === option.value
+                  (click)="selectPostPrivacy(option.value)"
+                  [class]="postPrivacy() === option.value
                     ? 'w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-brand bg-brand-soft cursor-pointer'
                     : 'w-full flex items-center gap-2 px-3 py-2 text-xs text-muted hover:bg-surface-2 hover:text-ink transition cursor-pointer'"
                 >
@@ -47,23 +47,23 @@
   
     <!-- Textarea -->
     <textarea
-      [value]="body()"
-      (input)="body.set($any($event.target).value)"
-      placeholder="What's on your mind, {{ userData()?.name }}?"
+      [value]="postBody()"
+      (input)="postBody.set($any($event.target).value)"
+      placeholder="What's on your mind, {{ currentUser()?.name }}?"
       rows="3"
       class="mb-3 w-full resize-none rounded-2xl border border-line bg-surface-2 p-4 text-sm text-ink placeholder:text-muted outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
     ></textarea>
   
     <!-- Image Preview -->
-    @if (imagePreview()) {
+    @if (postImagePreview()) {
       <div class="relative mb-3 overflow-hidden rounded-2xl border border-line">
         <img
-          [src]="imagePreview()"
+          [src]="postImagePreview()"
           alt="Preview"
           class="max-h-60 w-full object-cover"
         />
         <button
-          (click)="removeImage()"
+          (click)="removeSelectedPostImage()"
           class="absolute right-2 top-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-black"
         >
           <i class="fa-solid fa-xmark text-xs"></i>
@@ -89,13 +89,13 @@
           type="file"
           accept="image/*,video/*"
           class="hidden"
-          (change)="onFileSelected($event)"
+          (change)="onPostImageSelected($event)"
         />
   
         <!-- Feeling / Emoji -->
         <div class="relative">
           <button
-            (click)="toggleEmojiPicker()"
+            (click)="toggleEmojiPickerVisibility()"
             class="flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-muted transition hover:bg-surface-2 hover:text-ink"
           >
             <i class="fa-regular fa-face-smile text-warn"></i>
@@ -103,9 +103,9 @@
           </button>
   
           <!-- Emoji Picker -->
-          @if (showEmojiPicker()) {
+          @if (isEmojiPickerOpen()) {
             <div class="absolute left-0 top-full z-20 mb-2">
-              <app-emoji-picker (emojiSelected)="onEmojiSelect($event)" />
+              <app-emoji-picker (emojiSelected)="appendEmojiToPost($event)" />
             </div>
           }
         </div>
@@ -114,11 +114,11 @@
   
       <!-- Post Button -->
       <button
-        (click)="onPost()"
-        [disabled]="!canPost || isLoading()"
+        (click)="publishPost()"
+        [disabled]="!canPublishPost || isPublishingPost()"
         class="flex cursor-pointer items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm font-bold text-on-brand shadow-[0_12px_26px_-14px_rgba(63,224,124,0.9)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
       >
-        @if (isLoading()) {
+        @if (isPublishingPost()) {
           <i class="fa-solid fa-spinner fa-spin text-sm"></i>
         } @else {
           <i class="fa-solid fa-paper-plane text-sm"></i>

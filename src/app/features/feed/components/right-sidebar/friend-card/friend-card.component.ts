@@ -1,13 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { SuggestedUser } from '../../../../../core/models/suggestions.interface';
 import { RouterLink } from "@angular/router";
-export interface Friend {
-  id: number;
-  name: string;
-  username: string;
-  followers: number;
-  profileImage: string;
-}
 
 @Component({
   selector: 'app-friend-card',
@@ -16,10 +9,10 @@ export interface Friend {
   styleUrl: './friend-card.component.css',
 })
 export class FriendCardComponent {
-  @Input() friend!: SuggestedUser;
-  @Output() followClicked = new EventEmitter<string>();
+  @Input() suggestedUser!: SuggestedUser;
+  @Output() followRequested = new EventEmitter<string>();
 
-  onFollow(): void {
-    this.followClicked.emit(this.friend._id);
+  requestSuggestedUserFollow(): void {
+    this.followRequested.emit(this.suggestedUser._id);
   }
 }

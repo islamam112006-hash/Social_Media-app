@@ -14,27 +14,27 @@ import { APP_NAME } from '../../core/app-brand';
 })
 export class RegisterComponent {
   readonly appName = APP_NAME;
-  private fb  = inject(FormBuilder)
+  private formBuilder = inject(FormBuilder)
   private validationService = inject(ValidationService)
-  private authenticationService = inject(AuthService)
+  private authService = inject(AuthService)
   private router = inject(Router)
   
-  loading : boolean = false
-  registerSubscribe : Subscription = new Subscription()
+  isSubmittingRegistration: boolean = false
+  registrationSubscription: Subscription = new Subscription()
 
 
 
 
-  togglePassword(element:HTMLInputElement) {
-    if(element.type === "password")
-      element.type = "text"
+  togglePasswordVisibility(passwordInput: HTMLInputElement): void {
+    if(passwordInput.type === "password")
+      passwordInput.type = "text"
     else{
-      element.type = "password"
+      passwordInput.type = "password"
     }
   }
 
 
-  registerForm = this.fb.nonNullable.group({
+  registerForm = this.formBuilder.nonNullable.group({
     name : ['',[Validators.required,Validators.minLength(3)]],
     username : [''],
     email : ['',[Validators.required,Validators.email]],
@@ -46,48 +46,48 @@ export class RegisterComponent {
 
 
   passwordMatchValidator(group: AbstractControl): ValidationErrors | null {
-    const password = group.get('password')?.value;
-    const confirm = group.get('rePassword')?.value;
+    const passwordValue = group.get('password')?.value;
+    const confirmationPasswordValue = group.get('rePassword')?.value;
   
-    if (!password || !confirm) return null;
+    if (!passwordValue || !confirmationPasswordValue) return null;
   
     // to do : set control error 
-    return password === confirm ? null : { passwordMismatch: true };
+    return passwordValue === confirmationPasswordValue ? null : { passwordMismatch: true };
   }
 
-  submitForm():void{
-    this.loading= true
+  submitRegistrationForm(): void {
+    this.isSubmittingRegistration = true
 
 
     // check if the form is not valid
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
-      this.loading = false
+      this.isSubmittingRegistration = false
       return;
     }
 
     // if the form is valid So make sure to stop the previous request to make new one now 
-    this.registerSubscribe.unsubscribe();
+    this.registrationSubscription.unsubscribe();
 
     // Then subscribe to the registration service
-    this.registerSubscribe = this.authenticationService.register(this.registerForm.value).subscribe({
+    this.registrationSubscription = this.authService.register(this.registerForm.value).subscribe({
       next:(res)=>{
         console.log(res)
         this.router.navigate(['/login'])
       },
       error:(err)=>{
-        this.loading = false
+        this.isSubmittingRegistration = false
         console.log(err)
       },
       complete:()=>{
-        this.loading = false
+        this.isSubmittingRegistration = false
       }
     })
     console.log(this.registerForm.value);
   }
 
   // Helper Methods 
-  passwordMismatch(): boolean {
+  hasPasswordMismatch(): boolean {
     return (
       this.registerForm.errors?.['passwordMismatch'] &&
       this.registerForm.get('rePassword')?.touched

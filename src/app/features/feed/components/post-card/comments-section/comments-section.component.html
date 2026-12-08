@@ -70,7 +70,7 @@
               [comment]="comment"
               [postId]="post._id"
               [currentUserId]="currentUserId"
-              (deleteComment)="onDeleteComment($event)"
+              (commentDeletionRequested)="onDeleteComment($event)"
             />
           }
         </div>

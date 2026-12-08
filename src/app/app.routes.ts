@@ -10,7 +10,7 @@ import { NotificationComponent } from './features/notification/notification.comp
 import { ForgotPasswordComponent } from './features/forgot-password/forgot-password.component';
 import { ChangePasswordComponent } from './features/change-password/change-password.component';
 import { authGuard } from './core/auth/gaurds/auth-guard';
-import { userGuard } from './core/auth/gaurds/user-guard';
+import { guestOnlyGuard } from './core/auth/gaurds/user-guard';
 import { MyPostsComponent } from './features/feed/pages/my-posts/my-posts.component';
 import { CommunityPostsComponent } from './features/feed/pages/community-posts/community-posts.component';
 import { SavedPostsComponent } from './features/feed/pages/saved-posts/saved-posts.component';
@@ -20,7 +20,7 @@ import { SinglePostComponent } from './features/single-post/single-post.componen
 
 export const appRoutes: Routes = [
     {path:"",redirectTo:'login',pathMatch:'full'},
-    {path:"",component:AuthLayoutComponent,canActivate:[userGuard],children:[
+    {path:"",component:AuthLayoutComponent,canActivate:[guestOnlyGuard],children:[
         {path:"login",component:LoginComponent,title:"Login"},
         {path:"register",component:RegisterComponent,title:"Register"},
         {path:"forgot-password",component:ForgotPasswordComponent,title:"Forgot Password"},

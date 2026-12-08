@@ -35,8 +35,8 @@
     @for (suggestedUser of suggestedUsers; track suggestedUser._id) {
       <app-friend-card
       
-        [friend]="suggestedUser"
-        (followClicked)="onSuggestedUserFollowed($event)"
+        [suggestedUser]="suggestedUser"
+        (followRequested)="onSuggestedUserFollowed($event)"
       />
     }
   </div>
@@ -94,8 +94,8 @@
       <div class="divide-y divide-line">
         @for (suggestedUser of suggestedUsers; track suggestedUser._id) {
           <app-friend-card
-            [friend]="suggestedUser"
-            (followClicked)="onSuggestedUserFollowed($event)"
+            [suggestedUser]="suggestedUser"
+            (followRequested)="onSuggestedUserFollowed($event)"
           />
         }
       </div>

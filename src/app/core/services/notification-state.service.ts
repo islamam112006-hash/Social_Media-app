@@ -22,7 +22,7 @@ export class NotificationStateService {
 
     // Then fetch every 60 seconds
     this.pollSubscription = interval(60000)
-      .pipe(switchMap(() => this.notificationsService.getNotificationCount()))
+      .pipe(switchMap(() => this.notificationsService.getUnreadNotificationCount()))
       .subscribe({
         next: (res) => this.unreadCount.set(res.data.unreadCount),
         error: (err) => console.log(err),
@@ -35,7 +35,7 @@ export class NotificationStateService {
   }
 
   fetchCount(): void {
-    this.notificationsService.getNotificationCount().subscribe({
+    this.notificationsService.getUnreadNotificationCount().subscribe({
       next: (res) => this.unreadCount.set(res.data.unreadCount),
       error: (err) => console.log(err),
     });

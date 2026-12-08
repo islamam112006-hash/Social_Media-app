@@ -7,31 +7,41 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class NotificationsService {
-  private readonly httpclint = inject(HttpClient)
+  private readonly httpClient = inject(HttpClient)
   
 
-
-  getNotification(unread:boolean = false,page : number = 1 , limit: number = 10):Observable<any>
+  getNotifications(
+    onlyUnread: boolean = false,
+    pageNumber: number = 1,
+    pageSize: number = 10
+  ): Observable<any>
   {
-    if (unread === false )
-      return this.httpclint.get(`${environment.baseUrl}/notifications?page=${page}&limit=${limit}`)
+    if (onlyUnread === false)
+      return this.httpClient.get(
+        `${environment.baseUrl}/notifications?page=${pageNumber}&limit=${pageSize}`
+      )
     else 
-      return this.httpclint.get(`${environment.baseUrl}/notifications?unread=${unread}&page=${page}&limit=${limit}`)
+      return this.httpClient.get(
+        `${environment.baseUrl}/notifications?unread=${onlyUnread}&page=${pageNumber}&limit=${pageSize}`
+      )
   }
 
-  getNotificationCount():Observable<any>
+  getUnreadNotificationCount(): Observable<any>
   {
-    return this.httpclint.get(`${environment.baseUrl}/notifications/unread-count`)
+    return this.httpClient.get(`${environment.baseUrl}/notifications/unread-count`)
   }
 
-  markNotificationAsRead(notificationId:string):Observable<any>
+  markNotificationAsRead(notificationId: string): Observable<any>
   {
-    return this.httpclint.patch(`${environment.baseUrl}/notifications/${notificationId}/read`,notificationId)
+    return this.httpClient.patch(
+      `${environment.baseUrl}/notifications/${notificationId}/read`,
+      notificationId
+    )
     
   }
 
-  markAllNotificationAsRead():Observable<any>
+  markAllNotificationsAsRead(): Observable<any>
   {
-    return this.httpclint.patch(`${environment.baseUrl}/notifications/read-all`,null)
+    return this.httpClient.patch(`${environment.baseUrl}/notifications/read-all`, null)
   }
 }

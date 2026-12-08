@@ -6,7 +6,7 @@ import { UserNotification } from '../../core/models/notification.interface';
 
 import { TimeAgoPipe } from '../../shared/pipes/time-ago-pipe';
 
-type NotifTab = 'all' | 'unread';
+type NotificationTab = 'all' | 'unread';
 @Component({
   selector: 'app-notification',
   imports: [RouterLink,TimeAgoPipe],
@@ -15,76 +15,80 @@ type NotifTab = 'all' | 'unread';
 })
 export class NotificationComponent implements OnInit{
   private readonly notificationsService = inject(NotificationsService);
-  private readonly notificationState = inject(NotificationStateService);
+  private readonly notificationStateService = inject(NotificationStateService);
 
   notifications = signal<UserNotification[]>([]);
-  activeTab = signal<NotifTab>('all');
-  isLoading = signal(false);
-  isLoadingMore = signal(false);
-  isMarkingAll = signal(false);
-  unreadCount = this.notificationState.unreadCount;
+  activeNotificationTab = signal<NotificationTab>('all');
+  isLoadingNotifications = signal(false);
+  isLoadingMoreNotifications = signal(false);
+  isMarkingAllNotificationsAsRead = signal(false);
+  unreadNotificationCount = this.notificationStateService.unreadCount;
 
-  private currentPage = 1;
-  private readonly limit = 10;
-  hasMore = signal(false);
+  private currentNotificationPage = 1;
+  private readonly notificationsPageSize = 10;
+  hasMoreNotifications = signal(false);
 
   ngOnInit(): void {
     this.loadNotifications();
   }
 
   loadNotifications(): void {
-    this.isLoading.set(true);
-    this.currentPage = 1;
-    const isUnread = this.activeTab() === 'unread' ;
+    this.isLoadingNotifications.set(true);
+    this.currentNotificationPage = 1;
+    const isUnreadTabActive = this.activeNotificationTab() === 'unread';
 
     this.notificationsService
-      .getNotification(isUnread  , this.currentPage, this.limit)
+      .getNotifications(isUnreadTabActive, this.currentNotificationPage, this.notificationsPageSize)
       .subscribe({
         next: (res) => {
           this.notifications.set(res.data.notifications);
-          this.hasMore.set(
+          this.hasMoreNotifications.set(
             res.meta.pagination.currentPage < res.meta.pagination.numberOfPages
           );
-          this.isLoading.set(false);
+          this.isLoadingNotifications.set(false);
         },
         error: (err) => {
           console.log(err);
-          this.isLoading.set(false);
+          this.isLoadingNotifications.set(false);
         },
       });
   }
 
-  loadMore(): void {
-    this.isLoadingMore.set(true);
-    this.currentPage++;
-    const isUnread = this.activeTab() === 'unread';
+  loadMoreNotifications(): void {
+    this.isLoadingMoreNotifications.set(true);
+    this.currentNotificationPage++;
+    const isUnreadTabActive = this.activeNotificationTab() === 'unread';
 
     this.notificationsService
-      .getNotification(isUnread, this.currentPage, this.limit)
+      .getNotifications(
+        isUnreadTabActive,
+        this.currentNotificationPage,
+        this.notificationsPageSize
+      )
       .subscribe({
         next: (res) => {
-          this.notifications.update(list => [
-            ...list,
+          this.notifications.update(currentNotifications => [
+            ...currentNotifications,
             ...res.data.notifications,
           ]);
-          this.hasMore.set(
+          this.hasMoreNotifications.set(
             res.meta.pagination.currentPage < res.meta.pagination.numberOfPages
           );
-          this.isLoadingMore.set(false);
+          this.isLoadingMoreNotifications.set(false);
         },
         error: (err) => {
           console.log(err);
-          this.isLoadingMore.set(false);
+          this.isLoadingMoreNotifications.set(false);
         },
       });
   }
 
-  onTabChange(tab: NotifTab): void {
-    this.activeTab.set(tab);
+  selectNotificationTab(tab: NotificationTab): void {
+    this.activeNotificationTab.set(tab);
     this.loadNotifications();
   }
 
-  markAsRead(notification: UserNotification): void {
+  markNotificationAsRead(notification: UserNotification): void {
     if (notification.isRead) return;
 
     this.notificationsService
@@ -92,54 +96,56 @@ export class NotificationComponent implements OnInit{
       .subscribe({
         next: () => {
           // Update locally — no re-fetch needed
-          this.notifications.update(list =>
-            list.map(n =>
-              n._id === notification._id ? { ...n, isRead: true } : n
+          this.notifications.update(currentNotifications =>
+            currentNotifications.map(currentNotification =>
+              currentNotification._id === notification._id
+                ? { ...currentNotification, isRead: true }
+                : currentNotification
             )
           );
-          this.notificationState.decrementCount();
+          this.notificationStateService.decrementCount();
         },
         error: (err) => console.log(err),
       });
   }
 
-  markAllAsRead(): void {
-    this.isMarkingAll.set(true);
-    this.notificationsService.markAllNotificationAsRead().subscribe({
+  markAllNotificationsAsRead(): void {
+    this.isMarkingAllNotificationsAsRead.set(true);
+    this.notificationsService.markAllNotificationsAsRead().subscribe({
       next: () => {
-        this.notifications.update(list =>
-          list.map(n => ({ ...n, isRead: true }))
+        this.notifications.update(currentNotifications =>
+          currentNotifications.map(notification => ({ ...notification, isRead: true }))
         );
-        this.notificationState.resetCount();
-        this.isMarkingAll.set(false);
+        this.notificationStateService.resetCount();
+        this.isMarkingAllNotificationsAsRead.set(false);
       },
       error: (err) => {
         console.log(err);
-        this.isMarkingAll.set(false);
+        this.isMarkingAllNotificationsAsRead.set(false);
       },
     });
   }
 
   // ─── HELPERS ──────────────────────────────────────────────
 
-  getNotifIcon(type: string): string {
+  getNotificationIcon(notificationType: string): string {
     const icons: Record<string, string> = {
       like:    'fa-solid fa-thumbs-up text-blue-500',
       comment: 'fa-solid fa-comment text-green-500',
       share:   'fa-solid fa-share-nodes text-purple-500',
       follow:  'fa-solid fa-user-plus text-mainColor',
     };
-    return icons[type] ?? 'fa-solid fa-bell text-gray-400';
+    return icons[notificationType] ?? 'fa-solid fa-bell text-gray-400';
   }
 
-  getNotifMessage(type: string): string {
+  getNotificationMessage(notificationType: string): string {
     const messages: Record<string, string> = {
       like:    'liked your post',
       comment: 'commented on your post',
       share:   'shared your post',
       follow:  'started following you',
     };
-    return messages[type] ?? '';
+    return messages[notificationType] ?? '';
   }
 
 
