@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component';
-import { NotfoundComponent } from './features/notfound/notfound.component';
+import { NotFoundComponent } from './features/notfound/notfound.component';
 import { ProfileComponent } from './features/profile/profile.component';
 import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
 import { LoginComponent } from './features/login/login.component';
@@ -47,5 +47,5 @@ export const routes: Routes = [
           { path: 'posts/:id', component: SinglePostComponent, title: 'Post' }
         ]
       },
-    {path:"**",component:NotfoundComponent,title:"Not Found"},
+    {path:"**",component:NotFoundComponent,title:"Not Found"},
 ];

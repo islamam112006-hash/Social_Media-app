@@ -27,74 +27,74 @@ export class ProfileComponent implements OnInit {
   @ViewChild('coverInput') coverInput!: ElementRef<HTMLInputElement>;
 
   // State
-  isMyProfile = signal(false);
-  isLoading = signal(true);
-  activeTab = signal<ProfileTab>('posts');
+  isCurrentUserProfile = signal(false);
+  isProfileLoading = signal(true);
+  activeProfileTab = signal<ProfileTab>('posts');
 
   // Profile data
-  myProfile = signal<MyProfileData | null>(null);
-  friendProfile = signal<any>(null);
-  myPostsCount = signal(0);
+  currentUserProfile = signal<MyProfileData | null>(null);
+  viewedUserProfile = signal<any>(null);
+  currentUserPostsCount = signal(0);
 
   // Posts
-  posts = signal<Post[]>([]);
+  displayedPosts = signal<Post[]>([]);
 
   // Follow state
-  isFollowing = signal(false);
+  isFollowingViewedUser = signal(false);
 
   // Cover state
-  hasCover = signal(false);
+  hasProfileCover = signal(false);
 
   // UI
-  isUploadingPhoto = signal(false);
-  isUploadingCover = signal(false);
-  isRemovingCover = signal(false);
-  isFollowLoading = signal(false);
+  isUploadingProfilePhoto = signal(false);
+  isUploadingProfileCover = signal(false);
+  isRemovingProfileCover = signal(false);
+  isFollowRequestLoading = signal(false);
 
-  private userId: string | null = null;
+  private viewedUserId: string | null = null;
 
   ngOnInit(): void {
-    this.userId = this.route.snapshot.paramMap.get('id');
-    this.isMyProfile.set(!this.userId);
+    this.viewedUserId = this.route.snapshot.paramMap.get('id');
+    this.isCurrentUserProfile.set(!this.viewedUserId);
 
-    if (this.isMyProfile()) {
-      this.loadMyProfile();
+    if (this.isCurrentUserProfile()) {
+      this.loadCurrentUserProfile();
     } else {
-      this.loadFriendProfile();
+      this.loadViewedUserProfile();
     }
   }
 
   // ─── MY PROFILE ───────────────────────────────────────────
 
-  loadMyProfile(): void {
-    this.isLoading.set(true);
+  loadCurrentUserProfile(): void {
+    this.isProfileLoading.set(true);
     this.usersService.getCurrentUserProfile().subscribe({
       next: (res) => {
-        this.myProfile.set(res.data.user);
-        this.hasCover.set(!!res.data.user.cover);
-        this.isLoading.set(false);
-        this.loadMyPosts();
-        this.loadSavedPosts();
+        this.currentUserProfile.set(res.data.user);
+        this.hasProfileCover.set(!!res.data.user.cover);
+        this.isProfileLoading.set(false);
+        this.loadCurrentUserPosts();
+        this.loadBookmarkedPosts();
       },
       error: (err) => {
         console.log(err);
-        this.isLoading.set(false);
+        this.isProfileLoading.set(false);
       },
     });
   }
 
-  loadMyPosts(): void {
+  loadCurrentUserPosts(): void {
     this.postsService.getCurrentUserPosts().subscribe({
       next: (res) => {
-        this.posts.set(res.data.posts);
-        this.myPostsPosts.set(res.data.posts)
-        this.myPostsCount.set(res.meta.pagination.total);
+        this.displayedPosts.set(res.data.posts);
+        this.currentUserPosts.set(res.data.posts)
+        this.currentUserPostsCount.set(res.meta.pagination.total);
       },
       error: (err) => console.log(err),
     });
   }
 
-  loadSavedPosts(): void {
+  loadBookmarkedPosts(): void {
     this.postsService.getBookmarkedPosts().subscribe({
       next: (res) => {
         // stored separately to switch tabs
@@ -106,132 +106,138 @@ export class ProfileComponent implements OnInit {
 
   savedPosts = signal<Post[]>([]);
 
-  onTabChange(tab: ProfileTab): void {
-    this.activeTab.set(tab);
+  selectProfileTab(tab: ProfileTab): void {
+    this.activeProfileTab.set(tab);
     if (tab === 'posts') {
       console.log(tab)
-      this.posts.set(this.myPostsPosts());
+      this.displayedPosts.set(this.currentUserPosts());
     } else {
       console.log(tab)
-      this.posts.set(this.savedPosts());
+      this.displayedPosts.set(this.savedPosts());
     }
   }
 
   // store my posts separately for tab switching
-  myPostsPosts = signal<Post[]>([]);
+  currentUserPosts = signal<Post[]>([]);
 
   // ─── FRIEND PROFILE ───────────────────────────────────────
 
-  loadFriendProfile(): void {
-    this.isLoading.set(true);
-    this.usersService.getUserProfileById(this.userId!).subscribe({
+  loadViewedUserProfile(): void {
+    this.isProfileLoading.set(true);
+    this.usersService.getUserProfileById(this.viewedUserId!).subscribe({
       next: (res) => {
-        this.friendProfile.set(res.data.user);
-        this.hasCover.set(!!res.data.user.cover);
+        this.viewedUserProfile.set(res.data.user);
+        this.hasProfileCover.set(!!res.data.user.cover);
         // check if already following
-        const myId = JSON.parse(localStorage.getItem('user') || '{}')._id;
-        this.isFollowing.set(res.data.isFollowing ? true : false);
-        this.isLoading.set(false);
-        this.loadFriendPosts();
+        const currentUserId = JSON.parse(localStorage.getItem('user') || '{}')._id;
+        this.isFollowingViewedUser.set(res.data.isFollowing ? true : false);
+        this.isProfileLoading.set(false);
+        this.loadViewedUserPosts();
       },
       error: (err) => {
         console.log(err);
-        this.isLoading.set(false);
+        this.isProfileLoading.set(false);
       },
     });
   }
 
-  loadFriendPosts(): void {
-    this.usersService.getPostsByUserId(this.userId!).subscribe({
-      next: (res) => this.posts.set(res.data.posts),
+  loadViewedUserPosts(): void {
+    this.usersService.getPostsByUserId(this.viewedUserId!).subscribe({
+      next: (res) => this.displayedPosts.set(res.data.posts),
       error: (err) => console.log(err),
     });
   }
 
-  toggleFollow(): void {
-    this.isFollowLoading.set(true);
-    this.usersService.toggleUserFollow(this.userId!).subscribe({
+  toggleViewedUserFollow(): void {
+    this.isFollowRequestLoading.set(true);
+    this.usersService.toggleUserFollow(this.viewedUserId!).subscribe({
       next: (res) => {
-        this.isFollowing.set(res.data.followed);
-        this.isFollowLoading.set(false);
+        this.isFollowingViewedUser.set(res.data.followed);
+        this.isFollowRequestLoading.set(false);
       },
       error: (err) => {
         console.log(err);
-        this.isFollowLoading.set(false);
+        this.isFollowRequestLoading.set(false);
       },
     });
   }
 
   // ─── PHOTO UPLOAD ─────────────────────────────────────────
 
-  onPhotoSelected(event: Event): void {
+  onProfilePhotoSelected(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file) return;
     const formData = new FormData();
     formData.append('photo', file);
-    this.isUploadingPhoto.set(true);
+    this.isUploadingProfilePhoto.set(true);
     this.usersService.uploadProfilePhoto(formData).subscribe({
       next: (res) => {
         // update local profile photo
-        this.myProfile.update(p => p ? { ...p, photo: res.data.user.photo } : p);
+        this.currentUserProfile.update(profile =>
+          profile ? { ...profile, photo: res.data.user.photo } : profile
+        );
         // update localStorage
         const user = JSON.parse(localStorage.getItem('user') || '{}');
         user.photo = res.data.user.photo;
         localStorage.setItem('user', JSON.stringify(user));
-        this.isUploadingPhoto.set(false);
+        this.isUploadingProfilePhoto.set(false);
       },
       error: (err) => {
         console.log(err);
-        this.isUploadingPhoto.set(false);
+        this.isUploadingProfilePhoto.set(false);
       },
     });
   }
 
   // ─── COVER ────────────────────────────────────────────────
 
-  onCoverSelected(event: Event): void {
+  onProfileCoverSelected(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file) return;
     const formData = new FormData();
     formData.append('cover', file);
-    this.isUploadingCover.set(true);
+    this.isUploadingProfileCover.set(true);
     this.usersService.uploadProfileCover(formData).subscribe({
       next: (res) => {
-        this.myProfile.update(p => p ? { ...p, cover: res.data.user.cover } : p);
-        this.hasCover.set(true);
-        this.isUploadingCover.set(false);
+        this.currentUserProfile.update(profile =>
+          profile ? { ...profile, cover: res.data.user.cover } : profile
+        );
+        this.hasProfileCover.set(true);
+        this.isUploadingProfileCover.set(false);
       },
       error: (err) => {
         console.log(err);
-        this.isUploadingCover.set(false);
+        this.isUploadingProfileCover.set(false);
       },
     });
   }
 
-  removeCover(): void {
-    this.isRemovingCover.set(true);
+  removeProfileCover(): void {
+    this.isRemovingProfileCover.set(true);
     this.usersService.deleteProfileCover().subscribe({
       next: () => {
-        this.myProfile.update(p => p ? { ...p, cover: '' } : p);
-        this.hasCover.set(false);
-        this.isRemovingCover.set(false);
+        this.currentUserProfile.update(profile =>
+          profile ? { ...profile, cover: '' } : profile
+        );
+        this.hasProfileCover.set(false);
+        this.isRemovingProfileCover.set(false);
       },
       error: (err) => {
         console.log(err);
-        this.isRemovingCover.set(false);
+        this.isRemovingProfileCover.set(false);
       },
     });
   }
 
   // ─── POST ACTIONS ─────────────────────────────────────────
 
-  toggleLike(post: Post): void {
+  togglePostLike(post: Post): void {
     this.postActionsService.toggleLike(post).subscribe({
       error: (err) => console.log(err),
     });
   }
   
-  toggleSave(post: Post): void {
+  togglePostBookmark(post: Post): void {
     // capture the state BEFORE tap() flips it
     const wasBookmarked = post.bookmarked;
   
@@ -239,20 +245,20 @@ export class ProfileComponent implements OnInit {
       next: () => {
         if (!wasBookmarked) {
           // user just bookmarked → add to savedPosts + increment count
-          this.savedPosts.update(list => [post, ...list]);
-          this.myProfile.update(p => p ? {
-            ...p,
-            bookmarksCount: p.bookmarksCount + 1
-          } : p);
+          this.savedPosts.update(savedPosts => [post, ...savedPosts]);
+          this.currentUserProfile.update(profile => profile ? {
+            ...profile,
+            bookmarksCount: profile.bookmarksCount + 1
+          } : profile);
         } else {
           // user just unbookmarked → remove from savedPosts + decrement count
-          this.savedPosts.update(list =>
-            list.filter(p => p._id !== post._id)
+          this.savedPosts.update(savedPosts =>
+            savedPosts.filter(savedPost => savedPost._id !== post._id)
           );
-          this.myProfile.update(p => p ? {
-            ...p,
-            bookmarksCount: p.bookmarksCount - 1
-          } : p);
+          this.currentUserProfile.update(profile => profile ? {
+            ...profile,
+            bookmarksCount: profile.bookmarksCount - 1
+          } : profile);
         }
       },
       error: (err) => console.log(err),

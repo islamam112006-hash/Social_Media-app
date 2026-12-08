@@ -15,89 +15,91 @@ import { SuggestionCardComponent } from './suggestion-card/suggestion-card.compo
 export class SuggestionsComponent  implements OnInit, OnDestroy  {
 
   private readonly usersService = inject(UsersService);
-  private readonly destroy$ = new Subject<void>();
-  private readonly searchSubject = new Subject<string>();
+  private readonly componentDestroyed$ = new Subject<void>();
+  private readonly searchQueryChanges$ = new Subject<string>();
   
-  friends: SuggestedUser[] = [];
-  total = signal(0);
-  isLoading = signal(false);
-  isLoadingMore = signal(false);
-  searchQuery = '';
-  private currentLimit = 20;
+  suggestedUsers: SuggestedUser[] = [];
+  totalSuggestions = signal(0);
+  isLoadingSuggestions = signal(false);
+  isLoadingMoreSuggestions = signal(false);
+  suggestionSearchQuery = '';
+  private suggestionsLimit = 20;
   ngOnInit(): void {
-    this.loadSuggestions();
-    this.listenToSearch();
+    this.loadUserSuggestions();
+    this.subscribeToSearchQueryChanges();
   }
 
-  listenToSearch(): void {
-    this.searchSubject
-      .pipe(debounceTime(400), distinctUntilChanged(), takeUntil(this.destroy$))
-      .subscribe((q) => {
-        this.currentLimit = 20;
-        this.loadSuggestions(q);
+  subscribeToSearchQueryChanges(): void {
+    this.searchQueryChanges$
+      .pipe(debounceTime(400), distinctUntilChanged(), takeUntil(this.componentDestroyed$))
+      .subscribe((searchTerm) => {
+        this.suggestionsLimit = 20;
+        this.loadUserSuggestions(searchTerm);
       });
   }
 
-  onSearchChange(value: string): void {
-    this.searchSubject.next(value);
+  onSearchQueryChange(searchTerm: string): void {
+    this.searchQueryChanges$.next(searchTerm);
   }
 
-  loadSuggestions(q: string = this.searchQuery): void {
-    this.isLoading.set(true);
+  loadUserSuggestions(searchTerm: string = this.suggestionSearchQuery): void {
+    this.isLoadingSuggestions.set(true);
     this.usersService
-      .searchSuggestions(1, this.currentLimit, q)
-      .pipe(takeUntil(this.destroy$))
+      .searchSuggestions(1, this.suggestionsLimit, searchTerm)
+      .pipe(takeUntil(this.componentDestroyed$))
       .subscribe({
         next: (res) => {
-          this.friends = res.data.suggestions;
-          this.total.set(res.meta.pagination.total);
-          this.isLoading.set(false);
+          this.suggestedUsers = res.data.suggestions;
+          this.totalSuggestions.set(res.meta.pagination.total);
+          this.isLoadingSuggestions.set(false);
         },
         error: (err) => {
           console.log(err);
-          this.isLoading.set(false);
+          this.isLoadingSuggestions.set(false);
         },
       });
   }
 
-  loadMore(): void {
-    this.currentLimit += 20;
-    this.isLoadingMore.set(true);
+  loadMoreSuggestions(): void {
+    this.suggestionsLimit += 20;
+    this.isLoadingMoreSuggestions.set(true);
     this.usersService
-      .searchSuggestions(1, this.currentLimit, this.searchQuery)
-      .pipe(takeUntil(this.destroy$))
+      .searchSuggestions(1, this.suggestionsLimit, this.suggestionSearchQuery)
+      .pipe(takeUntil(this.componentDestroyed$))
       .subscribe({
         next: (res) => {
-          this.friends = res.data.suggestions;
-          this.total.set(res.meta.pagination.total);
-          this.isLoadingMore.set(false);
+          this.suggestedUsers = res.data.suggestions;
+          this.totalSuggestions.set(res.meta.pagination.total);
+          this.isLoadingMoreSuggestions.set(false);
         },
         error: (err) => {
           console.log(err);
-          this.isLoadingMore.set(false);
+          this.isLoadingMoreSuggestions.set(false);
         },
       });
   }
 
-  onFriendFollowed(friendId: string): void {
+  onSuggestedUserFollowed(suggestedUserId: string): void {
     this.usersService
-      .toggleUserFollow(friendId)
-      .pipe(takeUntil(this.destroy$))
+      .toggleUserFollow(suggestedUserId)
+      .pipe(takeUntil(this.componentDestroyed$))
       .subscribe({
         error: (err) => console.log(err),
         complete: () => {
-          this.friends = this.friends.filter((f) => f._id !== friendId);
-          this.total.update((v) => v - 1);
+          this.suggestedUsers = this.suggestedUsers.filter(
+            suggestedUser => suggestedUser._id !== suggestedUserId
+          );
+          this.totalSuggestions.update(count => count - 1);
         },
       });
   }
 
-  get hasMore(): boolean {
-    return this.friends.length < this.total();
+  get hasMoreSuggestions(): boolean {
+    return this.suggestedUsers.length < this.totalSuggestions();
   }
 
   ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
+    this.componentDestroyed$.next();
+    this.componentDestroyed$.complete();
   }
 }

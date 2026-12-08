@@ -1,4 +1,4 @@
-@if (isLoading()) {
+@if (isProfileLoading()) {
     <!-- Loading Spinner -->
     <div class="flex justify-center items-center min-h-screen">
       <i class="fa-solid fa-spinner fa-spin text-brand text-3xl"></i>
@@ -8,7 +8,7 @@
   <div class="min-h-screen bg-bg">
   
     <!-- Back button (friend profile only) -->
-    @if (!isMyProfile()) {
+    @if (!isCurrentUserProfile()) {
       <div class="container pt-4">
         <a
           routerLink="/feed"
@@ -23,21 +23,21 @@
     <!-- ── COVER ── -->
     <div class="relative w-full h-48 md:h-64 profile-cover overflow-hidden">
   
-      @if (isMyProfile() && myProfile()?.cover) {
-        <img [src]="myProfile()!.cover" alt="Cover" class="w-full h-full object-cover" />
+      @if (isCurrentUserProfile() && currentUserProfile()?.cover) {
+        <img [src]="currentUserProfile()!.cover" alt="Cover" class="w-full h-full object-cover" />
       }
-      @if (!isMyProfile() && friendProfile()?.cover) {
-        <img [src]="friendProfile()!.cover" alt="Cover" class="w-full h-full object-cover" />
+      @if (!isCurrentUserProfile() && viewedUserProfile()?.cover) {
+        <img [src]="viewedUserProfile()!.cover" alt="Cover" class="w-full h-full object-cover" />
       }
   
       <!-- Cover actions (my profile only) -->
-      @if (isMyProfile()) {
+      @if (isCurrentUserProfile()) {
         <div class="absolute top-3 right-3 flex items-center gap-2">
   
-          @if (hasCover()) {
+          @if (hasProfileCover()) {
             <!-- View Cover -->
             <a
-              [href]="myProfile()?.cover"
+              [href]="currentUserProfile()?.cover"
               target="_blank"
               class="flex items-center gap-1.5 text-xs font-semibold text-white bg-black/40 hover:bg-black/60 backdrop-blur-sm rounded-lg px-3 py-1.5 transition cursor-pointer"
             >
@@ -48,10 +48,10 @@
             <!-- Change Cover -->
             <button
               (click)="coverInput.click()"
-              [disabled]="isUploadingCover()"
+              [disabled]="isUploadingProfileCover()"
               class="flex items-center gap-1.5 text-xs font-semibold text-white bg-black/40 hover:bg-black/60 backdrop-blur-sm rounded-lg px-3 py-1.5 transition cursor-pointer disabled:opacity-50"
             >
-              @if (isUploadingCover()) {
+              @if (isUploadingProfileCover()) {
                 <i class="fa-solid fa-spinner fa-spin text-xs"></i>
               } @else {
                 <i class="fa-solid fa-camera text-xs"></i>
@@ -61,11 +61,11 @@
   
             <!-- Remove Cover -->
             <button
-              (click)="removeCover()"
-              [disabled]="isRemovingCover()"
+              (click)="removeProfileCover()"
+              [disabled]="isRemovingProfileCover()"
               class="flex items-center gap-1.5 text-xs font-semibold text-white bg-black/40 hover:bg-black/60 backdrop-blur-sm rounded-lg px-3 py-1.5 transition cursor-pointer disabled:opacity-50"
             >
-              @if (isRemovingCover()) {
+              @if (isRemovingProfileCover()) {
                 <i class="fa-solid fa-spinner fa-spin text-xs"></i>
               } @else {
                 <i class="fa-solid fa-trash text-xs"></i>
@@ -77,10 +77,10 @@
             <!-- Add Cover -->
             <button
               (click)="coverInput.click()"
-              [disabled]="isUploadingCover()"
+              [disabled]="isUploadingProfileCover()"
               class="flex items-center gap-1.5 text-xs font-semibold text-white bg-black/40 hover:bg-black/60 backdrop-blur-sm rounded-lg px-3 py-1.5 transition cursor-pointer disabled:opacity-50"
             >
-              @if (isUploadingCover()) {
+              @if (isUploadingProfileCover()) {
                 <i class="fa-solid fa-spinner fa-spin text-xs"></i>
               } @else {
                 <i class="fa-solid fa-camera text-xs"></i>
@@ -95,7 +95,7 @@
             type="file"
             accept="image/*"
             class="hidden"
-            (change)="onCoverSelected($event)"
+            (change)="onProfileCoverSelected($event)"
           />
   
         </div>
@@ -112,13 +112,13 @@
           <div class="relative shrink-0 -mt-14 ml-4">
             <img
               #myImage
-              [src]="isMyProfile() ? myProfile()?.photo : friendProfile()?.photo"
+              [src]="isCurrentUserProfile() ? currentUserProfile()?.photo : viewedUserProfile()?.photo"
               alt="Profile photo"
               class="w-20 h-20 rounded-full object-cover border-4 border-surface shadow"
             />
   
             <!-- Photo action icons (my profile only) -->
-            @if (isMyProfile()) {
+            @if (isCurrentUserProfile()) {
 
               <!-- HOVER LAYER -->
               <div
@@ -130,7 +130,7 @@
           
                 <!-- PREVIEW -->
                 <a
-                  [href]="myProfile()?.photo"
+                  [href]="currentUserProfile()?.photo"
                   target="_blank"
                   class="w-8 h-8 rounded-full bg-surface
                          flex items-center justify-center"
@@ -154,7 +154,7 @@
                 type="file"
                 accept="image/*"
                 class="hidden"
-                (change)="onPhotoSelected($event)"
+                (change)="onProfilePhotoSelected($event)"
               />
           
             }
@@ -168,49 +168,49 @@
               <!-- Left: name info -->
               <div>
                 <h2 class="text-lg font-bold text-ink">
-                  {{ isMyProfile() ? myProfile()?.name : friendProfile()?.name }}
+                  {{ isCurrentUserProfile() ? currentUserProfile()?.name : viewedUserProfile()?.name }}
                 </h2>
                 <p class="text-sm text-muted">
-                  @{{ isMyProfile() ? myProfile()?.username : friendProfile()?.username }}
+                  @{{ isCurrentUserProfile() ? currentUserProfile()?.username : viewedUserProfile()?.username }}
                 </p>
               </div>
   
               <!-- Right: Follow button (friend only) -->
-              @if (!isMyProfile()) {
+              @if (!isCurrentUserProfile()) {
                 <button
-                  (click)="toggleFollow()"
-                  [disabled]="isFollowLoading()"
-                  [class]="isFollowing()
+                  (click)="toggleViewedUserFollow()"
+                  [disabled]="isFollowRequestLoading()"
+                  [class]="isFollowingViewedUser()
                     ? 'flex items-center gap-2 text-sm font-semibold text-muted border border-line rounded-xl px-4 py-2 hover:bg-surface-2 transition disabled:opacity-50 cursor-pointer'
                     : 'flex items-center gap-2 text-sm font-semibold text-on-brand bg-brand rounded-xl px-4 py-2 hover:opacity-90 transition disabled:opacity-50 cursor-pointer'"
                 >
-                  @if (isFollowLoading()) {
+                  @if (isFollowRequestLoading()) {
                     <i class="fa-solid fa-spinner fa-spin"></i>
-                  } @else if (isFollowing()) {
+                  } @else if (isFollowingViewedUser()) {
                     <i class="fa-solid fa-check"></i>
                   } @else {
                     <i class="fa-solid fa-user-plus"></i>
                   }
-                  {{ isFollowing() ? 'Following' : 'Follow' }}
+                  {{ isFollowingViewedUser() ? 'Following' : 'Follow' }}
                 </button>
               }
   
             </div>
   
             <!-- Stats (my profile only) -->
-            @if (isMyProfile()) {
+            @if (isCurrentUserProfile()) {
               <div class="grid grid-cols-3 gap-3 mt-4">
                 <div class="border border-line rounded-xl p-3 text-center">
                   <p class="text-xs font-semibold text-muted uppercase tracking-wide">Followers</p>
-                  <p class="text-xl font-bold text-ink mt-1">{{ myProfile()?.followersCount ?? 0 }}</p>
+                  <p class="text-xl font-bold text-ink mt-1">{{ currentUserProfile()?.followersCount ?? 0 }}</p>
                 </div>
                 <div class="border border-line rounded-xl p-3 text-center">
                   <p class="text-xs font-semibold text-muted uppercase tracking-wide">Following</p>
-                  <p class="text-xl font-bold text-ink mt-1">{{ myProfile()?.followingCount ?? 0 }}</p>
+                  <p class="text-xl font-bold text-ink mt-1">{{ currentUserProfile()?.followingCount ?? 0 }}</p>
                 </div>
                 <div class="border border-line rounded-xl p-3 text-center">
                   <p class="text-xs font-semibold text-muted uppercase tracking-wide">Bookmarks</p>
-                  <p class="text-xl font-bold text-ink mt-1">{{ myProfile()?.bookmarksCount ?? 0 }}</p>
+                  <p class="text-xl font-bold text-ink mt-1">{{ currentUserProfile()?.bookmarksCount ?? 0 }}</p>
                 </div>
               </div>
             }
@@ -220,7 +220,7 @@
         </div>
   
         <!-- About + My Posts/Saved counts (my profile only) -->
-        @if (isMyProfile()) {
+        @if (isCurrentUserProfile()) {
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
   
             <!-- About -->
@@ -229,7 +229,7 @@
               <div class="space-y-2">
                 <div class="flex items-center gap-2 text-sm text-muted">
                   <i class="fa-regular fa-envelope text-brand"></i>
-                  {{ myProfile()?.email }}
+                  {{ currentUserProfile()?.email }}
                 </div>
               </div>
             </div>
@@ -238,11 +238,11 @@
             <div class="flex flex-col gap-3">
               <div class="border border-line rounded-xl p-4">
                 <p class="text-xs font-bold text-muted uppercase tracking-wide">My Posts</p>
-                <p class="text-2xl font-bold text-ink mt-1">{{ myPostsCount() }}</p>
+                <p class="text-2xl font-bold text-ink mt-1">{{ currentUserPostsCount() }}</p>
               </div>
               <div class="border border-line rounded-xl p-4">
                 <p class="text-xs font-bold text-muted uppercase tracking-wide">Saved Posts</p>
-                <p class="text-2xl font-bold text-ink mt-1">{{ myProfile()?.bookmarksCount ?? 0 }}</p>
+                <p class="text-2xl font-bold text-ink mt-1">{{ currentUserProfile()?.bookmarksCount ?? 0 }}</p>
               </div>
             </div>
   
@@ -256,13 +256,13 @@
     <div class="container lg:px-30 mt-4 pb-8">
   
       <!-- Tabs (my profile only) -->
-      @if (isMyProfile()) {
+      @if (isCurrentUserProfile()) {
         <div class="surface card px-4 py-3 flex items-center justify-between mb-4">
           <div class="flex items-center gap-2">
   
             <button
-              (click)="onTabChange('posts')"
-              [class]="activeTab() === 'posts'
+              (click)="selectProfileTab('posts')"
+              [class]="activeProfileTab() === 'posts'
                 ? 'flex items-center gap-2 text-sm font-semibold text-brand bg-brand-soft rounded-xl px-4 py-2 cursor-pointer'
                 : 'flex items-center gap-2 text-sm font-semibold text-muted hover:bg-surface-2 rounded-xl px-4 py-2 transition cursor-pointer'"
             >
@@ -271,8 +271,8 @@
             </button>
   
             <button
-              (click)="onTabChange('saved')"
-              [class]="activeTab() === 'saved'
+              (click)="selectProfileTab('saved')"
+              [class]="activeProfileTab() === 'saved'
                 ? 'flex items-center gap-2 text-sm font-semibold text-brand bg-brand-soft rounded-xl px-4 py-2 cursor-pointer'
                 : 'flex items-center gap-2 text-sm font-semibold text-muted hover:bg-surface-2 rounded-xl px-4 py-2 transition cursor-pointer'"
             >
@@ -284,19 +284,19 @@
   
           <!-- Post count badge -->
           <span class="bg-brand-soft text-brand text-xs font-bold px-2.5 py-1 rounded-full">
-            {{ activeTab() === 'posts' ? myPostsCount() : myProfile()?.bookmarksCount ?? 0 }}
+            {{ activeProfileTab() === 'posts' ? currentUserPostsCount() : currentUserProfile()?.bookmarksCount ?? 0 }}
           </span>
         </div>
       }
   
       <!-- Posts list -->
       <div class="space-y-4">
-        @if (posts().length > 0) {
-          @for (post of posts(); track post._id) {
+        @if (displayedPosts().length > 0) {
+          @for (post of displayedPosts(); track post._id) {
             <app-post-card
               [post]="post"
-              (likeRequested)="toggleLike(post)"
-              (saveRequested)="toggleSave(post)"
+              (likeRequested)="togglePostLike(post)"
+              (saveRequested)="togglePostBookmark(post)"
             />
           }
         } @else {
@@ -310,4 +310,4 @@
   
   </div>
   
-  } <!-- end isLoading -->
+  } <!-- end isProfileLoading -->
