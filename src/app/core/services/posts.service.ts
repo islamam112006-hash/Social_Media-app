@@ -41,5 +41,6 @@ export class PostsService {
   togglePostBookmark(postId: string): Observable<any> {
     return this.http.put(environment.baseUrl + `/posts/${postId}/bookmark`, null)
   }
+  
 
 }

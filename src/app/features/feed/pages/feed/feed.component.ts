@@ -35,11 +35,11 @@ export class FeedComponent implements OnInit {
   }
   
   ngOnInit(): void {
-    this.loadFollowingFeed()
+    this.loadcommunityFeed()
   }
   
-  loadFollowingFeed(): void {
-    this.postsService.getFollowingFeed().subscribe(
+  loadcommunityFeed(): void {
+    this.postsService.getCommunityPosts().subscribe(
       {
         next : (res)=>{
           console.log(res)
