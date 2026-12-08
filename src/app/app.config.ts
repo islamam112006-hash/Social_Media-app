@@ -2,7 +2,7 @@ import { ApplicationConfig, importProvidersFrom, provideBrowserGlobalErrorListen
 import { provideRouter, withHashLocation, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 import { provideAnimations } from '@angular/platform-browser/animations';
 
-import { routes } from './app.routes';
+import { appRoutes } from './app.routes';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './core/interceptors/auth-interceptor';
 import { provideToastr } from 'ngx-toastr';
@@ -10,11 +10,11 @@ import { errorInterceptor } from './core/interceptors/error-interceptor';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { loadingInterceptor } from './core/interceptors/loading-interceptor';
 
-export const appConfig: ApplicationConfig = {
+export const applicationConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes,withInMemoryScrolling({scrollPositionRestoration:"top"}) , withViewTransitions(),withHashLocation()),
+    provideRouter(appRoutes,withInMemoryScrolling({scrollPositionRestoration:"top"}) , withViewTransitions(),withHashLocation()),
     provideHttpClient(withFetch(),withInterceptors([
       authInterceptor,  // runs first → adds token
       errorInterceptor,

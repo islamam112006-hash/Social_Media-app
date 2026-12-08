@@ -18,7 +18,7 @@ import { FeedLayoutComponent } from './layouts/feed-layout/feed-layout.component
 import { SuggestionsComponent } from './features/suggestions/suggestions.component';
 import { SinglePostComponent } from './features/single-post/single-post.component';
 
-export const routes: Routes = [
+export const appRoutes: Routes = [
     {path:"",redirectTo:'login',pathMatch:'full'},
     {path:"",component:AuthLayoutComponent,canActivate:[userGuard],children:[
         {path:"login",component:LoginComponent,title:"Login"},

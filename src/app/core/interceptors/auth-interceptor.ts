@@ -1,15 +1,15 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
-export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const token = localStorage.getItem('token');
+export const authInterceptor: HttpInterceptorFn = (request, nextHandler) => {
+  const authToken = localStorage.getItem('token');
 
   // If no token, pass the request as-is (login/register calls)
-  if (!token) return next(req);
+  if (!authToken) return nextHandler(request);
 
   // Clone the request and add the token header
-  const authReq = req.clone({
-    setHeaders: { token },
+  const authenticatedRequest = request.clone({
+    setHeaders: { token: authToken },
   });
 
-  return next(authReq);
+  return nextHandler(authenticatedRequest);
 };
