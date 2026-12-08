@@ -14,7 +14,7 @@ import { APP_NAME } from '../../../../core/app-brand';
 export class NavbarComponent implements OnInit {
   
   private router = inject(Router)
-  private authService = inject(AuthService)
+  private authenticationService = inject(AuthService)
   readonly notificationState = inject(NotificationStateService);
   readonly theme = inject(ThemeService);
   readonly appName = APP_NAME;
@@ -39,9 +39,9 @@ export class NavbarComponent implements OnInit {
   }
 
   
-  logOut(): void {
+  logout(): void {
     this.notificationState.stopPolling();
-    this.authService.signOut();
+    this.authenticationService.logout();
   }
 
   toggleMenu() {

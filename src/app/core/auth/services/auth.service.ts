@@ -8,26 +8,24 @@ import { Router } from '@angular/router';
   providedIn: 'root',
 })
 export class AuthService {
-  private httpClient = inject(HttpClient)
+  private http = inject(HttpClient)
   private router = inject(Router)
-  private token:string = ''
 
-  signUp(data:any):Observable<any>{
-    return this.httpClient.post(environment.baseUrl+"/users/signup",data)
+  register(registrationPayload: any): Observable<any> {
+    return this.http.post(environment.baseUrl + "/users/signup", registrationPayload)
   }
 
-  signIn(data:any):Observable<any>{
-    return this.httpClient.post(environment.baseUrl+"/users/signin",data)
+  login(loginPayload: any): Observable<any> {
+    return this.http.post(environment.baseUrl + "/users/signin", loginPayload)
   }
 
-  signOut():void
-  {
+  logout(): void {
     localStorage.removeItem("token")
     localStorage.removeItem("user")
     this.router.navigate(['/login'])
   }
 
-  changePassword(data:object):Observable<any>{
-    return this.httpClient.patch(environment.baseUrl+"/users/change-password",data)
+  changePassword(passwordPayload: object): Observable<any> {
+    return this.http.patch(environment.baseUrl + "/users/change-password", passwordPayload)
   }
 }

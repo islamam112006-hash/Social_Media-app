@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
 export class ChangePasswordComponent {
   private fb = inject(FormBuilder)
   private validationService = inject(ValidationService)
-  private authService = inject(AuthService)
+  private authenticationService = inject(AuthService)
   private router = inject(Router)
 
   loading:boolean = false
@@ -51,7 +51,7 @@ export class ChangePasswordComponent {
       newPassword: formValue.newPassword
     };
 
-    this.changePasswordSubscribe = this.authService.changePassword(request).subscribe({
+    this.changePasswordSubscribe = this.authenticationService.changePassword(request).subscribe({
       next: (res)=> {
         console.log(res)
 

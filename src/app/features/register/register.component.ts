@@ -16,7 +16,7 @@ export class RegisterComponent {
   readonly appName = APP_NAME;
   private fb  = inject(FormBuilder)
   private validationService = inject(ValidationService)
-  private authService = inject(AuthService)
+  private authenticationService = inject(AuthService)
   private router = inject(Router)
   
   loading : boolean = false
@@ -69,8 +69,8 @@ export class RegisterComponent {
     // if the form is valid So make sure to stop the previous request to make new one now 
     this.registerSubscribe.unsubscribe();
 
-    // then Subscribe for Sign Up Service 
-    this.registerSubscribe = this.authService.signUp(this.registerForm.value).subscribe({
+    // Then subscribe to the registration service
+    this.registerSubscribe = this.authenticationService.register(this.registerForm.value).subscribe({
       next:(res)=>{
         console.log(res)
         this.router.navigate(['/login'])

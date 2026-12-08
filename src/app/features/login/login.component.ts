@@ -16,7 +16,7 @@ export class LoginComponent {
   readonly appName = APP_NAME;
   private fb  = inject(FormBuilder)
   private validationService = inject(ValidationService)
-  private authService = inject(AuthService)
+  private authenticationService = inject(AuthService)
   private router = inject(Router)
   loading : boolean = false
   errMessage:string =''
@@ -47,7 +47,7 @@ export class LoginComponent {
     // if the form is valid, make sure to stop the previous request and make a new one 
     this.loginSubscribe.unsubscribe();
     
-    this.loginSubscribe = this.authService.signIn(this.loginForm.value).subscribe(
+    this.loginSubscribe = this.authenticationService.login(this.loginForm.value).subscribe(
       {
         next : (res)=>{
           localStorage.setItem("token",res.data.token)

@@ -553,3 +553,105 @@ html.light .profile-cover {
     scroll-behavior: auto !important;
   }
 }
+
+html,
+body {
+  max-width: 100%;
+}
+body {
+  overflow-x: clip;
+}
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 1023.98px) {
+  .container {
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .nav-shell > :last-child {
+    grid-column: 3;
+  }
+}
+
+.nav-shell button,
+.nav-shell a[aria-label] {
+  min-width: 44px;
+  min-height: 44px;
+}
+.nav-shell button {
+  display: grid;
+  place-items: center;
+}
+
+app-post-header > div,
+app-post-header .flex.items-start,
+app-post-header .flex.items-start > div {
+  min-width: 0;
+}
+app-post-header h3 {
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+app-post-header .mt-1\.5 {
+  min-width: 0;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+app-post-header .mt-1\.5 > span:first-of-type {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+app-post-header button {
+  flex: 0 0 auto;
+}
+
+app-post-stats > div,
+app-post-stats > div > div {
+  flex-wrap: wrap;
+  row-gap: 3px;
+  column-gap: 10px;
+}
+app-post-actions button {
+  min-height: 44px;
+}
+
+app-notification .flex.items-start.justify-between.mb-1 {
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+app-comments-section button.rounded-full {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (max-width: 479.98px) {
+  app-profile .absolute.top-3.right-3 {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+app-auth-layout > div {
+  align-items: safe center;
+}
+.nav-shell a {
+  min-height: 44px;
+}
+app-post-header button {
+  min-width: 44px;
+  min-height: 44px;
+}
+app-create-post .flex.items-center.justify-between > div button,
+app-create-post button.rounded-full {
+  min-height: 44px;
+}

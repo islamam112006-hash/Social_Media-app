@@ -7,7 +7,7 @@ import { AuthService } from '../auth/services/auth.service';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
-  const authService = inject(AuthService);
+  const authenticationService = inject(AuthService);
   const toastr = inject(ToastrService);
 
   return next(req).pipe(
@@ -15,7 +15,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       switch (error.status) {
         case 401:
           toastr.error('Session expired. Please log in again.', 'Unauthorized');
-          authService.signOut();
+          authenticationService.logout();
           break;
 
         case 403:
