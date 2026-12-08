@@ -32,11 +32,11 @@
 
   <!-- Friends List -->
   <div class="divide-y divide-line">
-    @for (friend of friends; track friend._id) {
+    @for (suggestedUser of suggestedUsers; track suggestedUser._id) {
       <app-friend-card
       
-        [friend]="friend"
-        (followClicked)="onFriendFollowed($event)"
+        [friend]="suggestedUser"
+        (followClicked)="onSuggestedUserFollowed($event)"
       />
     }
   </div>
@@ -68,16 +68,16 @@
         5
       </span>
       <button
-        (click)="toggleExpanded()"
+        (click)="toggleSuggestionsExpanded()"
         class="cursor-pointer text-xs font-semibold text-brand transition-colors duration-200 hover:underline"
       >
-        {{ isExpanded() ? 'Hide' : 'Show' }}
+        {{ isSuggestionsExpanded() ? 'Hide' : 'Show' }}
       </button>
     </div>
   </div>
 
   <!-- Expandable Content -->
-  @if (isExpanded()) {
+  @if (isSuggestionsExpanded()) {
     <div class="border-t border-line px-4 pb-4">
 
       <!-- Search -->
@@ -92,10 +92,10 @@
 
       <!-- Friends List -->
       <div class="divide-y divide-line">
-        @for (friend of friends; track friend._id) {
+        @for (suggestedUser of suggestedUsers; track suggestedUser._id) {
           <app-friend-card
-            [friend]="friend"
-            (followClicked)="onFriendFollowed($event)"
+            [friend]="suggestedUser"
+            (followClicked)="onSuggestedUserFollowed($event)"
           />
         }
       </div>

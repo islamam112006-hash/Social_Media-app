@@ -11,9 +11,9 @@ import { TimeAgoPipe } from '../../../../../shared/pipes/time-ago-pipe';
 export class PostHeaderComponent {
   @Input({ required: true }) post!: Post;
 
-  showMenu = false;
+  isPostActionsMenuOpen = false;
 
-  toggleMenu() {
-    this.showMenu = !this.showMenu;
+  togglePostActionsMenu(): void {
+    this.isPostActionsMenuOpen = !this.isPostActionsMenuOpen;
   }
 }

@@ -16,13 +16,13 @@ export class NavbarComponent implements OnInit {
   private router = inject(Router)
   private authenticationService = inject(AuthService)
   readonly notificationState = inject(NotificationStateService);
-  readonly theme = inject(ThemeService);
+  readonly themeService = inject(ThemeService);
   readonly appName = APP_NAME;
 
   
-  isMenuOpen:boolean = false
-  isScrolled:boolean = false
-  userData = JSON.parse(localStorage.getItem('user') || '{}');
+  isAccountMenuOpen: boolean = false
+  isNavbarScrolled: boolean = false
+  currentUser = JSON.parse(localStorage.getItem('user') || '{}');
 
   ngOnInit(): void {
     // Start global polling when navbar loads
@@ -33,9 +33,9 @@ export class NavbarComponent implements OnInit {
   // Presentation only: lets the fixed navbar pick up a very light tint
   // once the page has scrolled. It never hides and never changes behaviour.
   @HostListener('window:scroll')
-  onWindowScroll(): void {
+  handleWindowScroll(): void {
     if (typeof window === 'undefined') return;
-    this.isScrolled = window.scrollY > 8;
+    this.isNavbarScrolled = window.scrollY > 8;
   }
 
   
@@ -44,7 +44,7 @@ export class NavbarComponent implements OnInit {
     this.authenticationService.logout();
   }
 
-  toggleMenu() {
-    this.isMenuOpen = !this.isMenuOpen;
+  toggleAccountMenu(): void {
+    this.isAccountMenuOpen = !this.isAccountMenuOpen;
   }
 }

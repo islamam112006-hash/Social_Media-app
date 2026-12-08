@@ -18,7 +18,7 @@
       Log in and continue your social journey.
     </p>
   
-    <form [formGroup]="loginForm" (ngSubmit)="submitForm()" class="mt-6 space-y-5">
+    <form [formGroup]="loginForm" (ngSubmit)="submitLoginForm()" class="mt-6 space-y-5">
 
         <!-- Email -->
         <div>
@@ -52,17 +52,17 @@
           <div class="input-wrapper">
               <i class="fa-solid fa-lock input-icon"></i>
               <input
-                  #password
+                  #passwordInput
                   formControlName="password"
                   type= "password"
                   placeholder="Password"
                   class="input-style"
                   [class.input-error]="isInvalid('password')"/>
               <i 
-                [class.fa-eye]="password.type === 'password'"
-                [class.fa-eye-slash]="password.type === 'text'"
+                [class.fa-eye]="passwordInput.type === 'password'"
+                [class.fa-eye-slash]="passwordInput.type === 'text'"
                 class=" fa-solid absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted hover:text-ink"
-                (click)="togglePassword(password)"
+                (click)="togglePasswordVisibility(passwordInput)"
               ></i>
           </div>
           @if (getError('password')) {
@@ -71,15 +71,15 @@
         </div>
 
         <button class="btn-primary">Log In
-          @if (loading) {
+          @if (isSubmitting) {
             <i class="fas fa-spinner animate-spin"></i>
           }
         </button>
       </form>
   
-    @if(errMessage)
+    @if(errorMessage)
     {
-      <div class="mt-4 rounded-xl border border-like/30 bg-like/10 px-4 py-3 text-sm font-semibold text-like">{{errMessage}}</div>
+      <div class="mt-4 rounded-xl border border-like/30 bg-like/10 px-4 py-3 text-sm font-semibold text-like">{{errorMessage}}</div>
     }
   
   </div>

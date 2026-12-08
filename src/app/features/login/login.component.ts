@@ -14,40 +14,40 @@ import { APP_NAME } from '../../core/app-brand';
 })
 export class LoginComponent {
   readonly appName = APP_NAME;
-  private fb  = inject(FormBuilder)
+  private formBuilder = inject(FormBuilder)
   private validationService = inject(ValidationService)
-  private authenticationService = inject(AuthService)
+  private authService = inject(AuthService)
   private router = inject(Router)
-  loading : boolean = false
-  errMessage:string =''
+  isSubmitting: boolean = false
+  errorMessage: string = ''
 
-  togglePassword(element:HTMLInputElement) {
-    if(element.type === "password")
-      element.type = "text"
+  togglePasswordVisibility(passwordInput: HTMLInputElement): void {
+    if(passwordInput.type === "password")
+      passwordInput.type = "text"
     else{
-      element.type = "password"
+      passwordInput.type = "password"
     }
   }
 
-  loginSubscribe : Subscription = new Subscription()
+  loginRequestSubscription: Subscription = new Subscription()
 
-  loginForm = this.fb.nonNullable.group({
+  loginForm = this.formBuilder.nonNullable.group({
     login : ['',[Validators.required,Validators.minLength(3)]],
     password : ['',[Validators.required]],
   },{updateOn:'change'})
 
-  submitForm():void{
-    this.loading = true
+  submitLoginForm():void{
+    this.isSubmitting = true
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
-      this.loading = false;
+      this.isSubmitting = false;
       return;
     }
 
     // if the form is valid, make sure to stop the previous request and make a new one 
-    this.loginSubscribe.unsubscribe();
+    this.loginRequestSubscription.unsubscribe();
     
-    this.loginSubscribe = this.authenticationService.login(this.loginForm.value).subscribe(
+    this.loginRequestSubscription = this.authService.login(this.loginForm.value).subscribe(
       {
         next : (res)=>{
           localStorage.setItem("token",res.data.token)
@@ -57,12 +57,12 @@ export class LoginComponent {
           console.log(res)
         },
         error : (err:HttpErrorResponse )=>{
-          this.loading = false;
-          this.errMessage = err.error.message
+          this.isSubmitting = false;
+          this.errorMessage = err.error.message
           console.log(err)
         },
         complete : ()=>{
-          this.loading = false;
+          this.isSubmitting = false;
         }
       }
     )

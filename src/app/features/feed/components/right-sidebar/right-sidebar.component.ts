@@ -14,14 +14,14 @@ export class RightSidebarComponent implements OnInit {
 
   private readonly usersService = inject(UsersService)
   ngOnInit(): void {
-    this.getFollowers()
+    this.loadFollowSuggestions()
   }
 
-  getFollowers():void {
+  loadFollowSuggestions():void {
     this.usersService.getFollowSuggestions().subscribe({
       next : (res)=>{
         console.log(res)
-        this.friends = res.data.suggestions
+        this.suggestedUsers = res.data.suggestions
       },
       error : (err)=>{
         console.log(err)
@@ -31,14 +31,14 @@ export class RightSidebarComponent implements OnInit {
       }
     })
   }
-  isExpanded = signal(false);
-  friends: SuggestedUser[] = []
+  isSuggestionsExpanded = signal(false);
+  suggestedUsers: SuggestedUser[] = []
 
-  toggleExpanded(): void {
-    this.isExpanded.update(v => !v);
+  toggleSuggestionsExpanded(): void {
+    this.isSuggestionsExpanded.update(v => !v);
   }
-  onFriendFollowed(friendId: string): void {
-    this.usersService.toggleUserFollow(friendId).subscribe({
+  onSuggestedUserFollowed(suggestedUserId: string): void {
+    this.usersService.toggleUserFollow(suggestedUserId).subscribe({
       next :(res)=>{
         console.log(res)
       },
@@ -46,8 +46,10 @@ export class RightSidebarComponent implements OnInit {
         console.log(err)
       },
       complete:()=>{
-        this.friends = this.friends.filter(f => f._id !== friendId);
-        this.getFollowers()
+        this.suggestedUsers = this.suggestedUsers.filter(
+          suggestedUser => suggestedUser._id !== suggestedUserId
+        );
+        this.loadFollowSuggestions()
       }
     })
 

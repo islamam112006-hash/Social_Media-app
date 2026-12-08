@@ -1,4 +1,4 @@
-<nav class="nav-bar" [attr.data-scrolled]="isScrolled ? 'true' : 'false'">
+<nav class="nav-bar" [attr.data-scrolled]="isNavbarScrolled ? 'true' : 'false'">
 
   <div class="nav-shell grid grid-cols-[1fr_auto_1fr] items-center gap-3">
 
@@ -59,12 +59,12 @@
       <!-- THEME TOGGLE -->
       <button
         type="button"
-        (click)="theme.toggle()"
-        [attr.aria-label]="theme.theme() === 'light' ? 'Switch to dark mode' : 'Switch to light mode'"
-        [attr.aria-pressed]="theme.theme() === 'light'"
-        [title]="theme.theme() === 'light' ? 'Switch to dark mode' : 'Switch to light mode'"
+        (click)="themeService.toggle()"
+        [attr.aria-label]="themeService.theme() === 'light' ? 'Switch to dark mode' : 'Switch to light mode'"
+        [attr.aria-pressed]="themeService.theme() === 'light'"
+        [title]="themeService.theme() === 'light' ? 'Switch to dark mode' : 'Switch to light mode'"
         class="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-line bg-surface/60 text-muted transition hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
-        @if (theme.theme() === 'light') {
+        @if (themeService.theme() === 'light') {
           <i class="fa-solid fa-moon text-sm"></i>
         } @else {
           <i class="fa-solid fa-sun text-sm"></i>
@@ -73,12 +73,12 @@
 
       <!-- USER (opens the menu) -->
       <button
-        (click)="toggleMenu()"
-        [title]="userData?.name"
+        (click)="toggleAccountMenu()"
+        [title]="currentUser?.name"
         aria-label="Account menu"
         class="cursor-pointer rounded-full ring-2 ring-brand/40 transition hover:ring-brand/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
         <img
-          [src]="userData?.photo || 'imgs/default-profile.png'"
+          [src]="currentUser?.photo || 'imgs/default-profile.png'"
           class="h-10 w-10 rounded-full object-cover"
         />
       </button>
@@ -93,7 +93,7 @@
       </button>
 
       <!-- DROPDOWN -->
-      @if (isMenuOpen) {
+      @if (isAccountMenuOpen) {
         <div class="surface absolute right-0 top-14 z-50 w-56 rounded-2xl p-2 shadow-[var(--shadow-pop)] ">
 
           <a
