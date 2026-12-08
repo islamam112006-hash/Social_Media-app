@@ -1,39 +1,39 @@
-export interface Notification {
+export interface UserNotification {
     _id:        string;
-    recipient:  Actor;
-    actor:      Actor;
+    recipient:  NotificationActor;
+    actor:      NotificationActor;
     type:       string;
     entityType: string;
     entityId:   string;
     isRead:     boolean;
     createdAt:  Date;
-    entity:     Entity;
+    entity:     NotificationEntity;
 }
 
-export interface Actor {
+export interface NotificationActor {
     _id:       string;
     name:      string;
     photo:     string;
     username?: string;
 }
 
-export interface Entity {
+export interface NotificationEntity {
     _id:           string;
     body:          string;
     image:         string;
     user:          string;
     commentsCount: number;
-    topComment:    TopComment | null;
+    topComment:    NotificationTopComment | null;
     sharesCount:   number;
     likesCount:    number;
     isShare:       boolean;
     id:            string;
 }
 
-export interface TopComment {
+export interface NotificationTopComment {
     _id:            string;
     content:        string;
-    commentCreator: Actor;
+    commentCreator: NotificationActor;
     post:           string;
     parentComment:  null;
     likes:          any[];

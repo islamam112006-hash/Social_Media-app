@@ -4,7 +4,7 @@ export interface Post {
     image?: string;
     privacy: 'public' | 'friends' | 'private';
   
-    user: User;
+    user: PostAuthor;
   
     likesCount: number;
     commentsCount: number;
@@ -14,22 +14,22 @@ export interface Post {
   
     bookmarked: boolean;
     isShare: boolean;
-    topComment:    TopComment;
+    topComment:    PostTopComment;
     likes: string[];
     
     // add this
     isLiked?: boolean;
   }
-  export interface TopComment {
+  export interface PostTopComment {
     _id:            string;
     content:        string;
-    commentCreator: User;
+    commentCreator: PostAuthor;
     post:           string;
     parentComment:  null;
     likes:          any[];
     createdAt:      Date;
 }
-export interface User {
+export interface PostAuthor {
   _id:      string;
   name:     string;
   username: string;

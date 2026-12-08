@@ -1,7 +1,7 @@
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Subject , debounceTime, distinctUntilChanged, takeUntil} from 'rxjs';
 import { UsersService } from '../../core/services/users.service';
-import { Suggestions } from '../../core/models/suggestions.interface';
+import { SuggestedUser } from '../../core/models/suggestions.interface';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { SuggestionCardComponent } from './suggestion-card/suggestion-card.component';
@@ -18,7 +18,7 @@ export class SuggestionsComponent  implements OnInit, OnDestroy  {
   private readonly destroy$ = new Subject<void>();
   private readonly searchSubject = new Subject<string>();
   
-  friends: Suggestions[] = [];
+  friends: SuggestedUser[] = [];
   total = signal(0);
   isLoading = signal(false);
   isLoadingMore = signal(false);

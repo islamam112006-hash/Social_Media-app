@@ -2,7 +2,7 @@ import { Component, EventEmitter, inject, Input, OnInit, Output, signal } from '
 import { FormsModule } from '@angular/forms';
 import { TimeAgoPipe } from '../../../../../../shared/pipes/time-ago-pipe';
 import { Comment } from '../../../../../../core/models/comment.interface';
-import { Reply } from '../../../../../../core/models/reply.interface';
+import { CommentReply } from '../../../../../../core/models/reply.interface';
 import { CommentsService } from '../../../../../../core/services/comments.service';
 
 @Component({
@@ -20,7 +20,7 @@ export class CommentCardComponent implements OnInit {
   private readonly commentsService = inject(CommentsService);
 
   // Replies state
-  replies = signal<Reply[]>([]);
+  replies = signal<CommentReply[]>([]);
   showReplies = signal(false);
   isLoadingReplies = signal(false);
 

@@ -1,7 +1,7 @@
 export interface Comment {
   _id:            string;
   content:        string;
-  commentCreator: CommentCreator;
+  commentCreator: CommentAuthor;
   post:           string;
   parentComment:  null;
   likes:          any[];
@@ -9,7 +9,7 @@ export interface Comment {
   repliesCount:   number;
 }
 
-export interface CommentCreator {
+export interface CommentAuthor {
   _id:      string;
   name:     string;
   username: string;

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Suggestions } from '../../../core/models/suggestions.interface';
+import { SuggestedUser } from '../../../core/models/suggestions.interface';
 import { RouterLink } from "@angular/router";
 
 @Component({
@@ -9,7 +9,7 @@ import { RouterLink } from "@angular/router";
   styleUrl: './suggestion-card.component.css',
 })
 export class SuggestionCardComponent {
-  @Input() friend!: Suggestions;
+  @Input() friend!: SuggestedUser;
   @Output() followClicked = new EventEmitter<string>();
 
   onFollow(): void {

@@ -2,7 +2,7 @@ import { Component, Input, OnInit, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommentsService } from '../../../../../core/services/comments.service';
 import { Comment } from '../../../../../core/models/comment.interface';
-import { Post, TopComment } from '../../../../../core/models/post.interface';
+import { Post } from '../../../../../core/models/post.interface';
 import { CommentCardComponent } from './comment-card/comment-card.component';
 import { TimeAgoPipe } from '../../../../../shared/pipes/time-ago-pipe';
 

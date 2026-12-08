@@ -2,7 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { Friend, FriendCardComponent } from './friend-card/friend-card.component';
 import { RouterLink } from '@angular/router';
 import { UsersService } from '../../../../core/services/users.service';
-import { Suggestions } from '../../../../core/models/suggestions.interface';
+import { SuggestedUser } from '../../../../core/models/suggestions.interface';
 
 @Component({
   selector: 'app-right-sidebar',
@@ -32,7 +32,7 @@ export class RightSidebarComponent implements OnInit {
     })
   }
   isExpanded = signal(false);
-  friends: Suggestions[] = []
+  friends: SuggestedUser[] = []
 
   toggleExpanded(): void {
     this.isExpanded.update(v => !v);

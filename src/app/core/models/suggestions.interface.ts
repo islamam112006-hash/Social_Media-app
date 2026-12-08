@@ -1,4 +1,4 @@
-export interface Suggestions {
+export interface SuggestedUser {
     _id:                  string;
     name:                 string;
     username:             string;

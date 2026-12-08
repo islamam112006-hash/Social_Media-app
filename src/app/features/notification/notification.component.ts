@@ -2,7 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NotificationsService } from '../../../app/core/services/notifications.service';
 import { NotificationStateService } from '../../core/services/notification-state.service';
-import { Notification } from '../../core/models/notification.interface';
+import { UserNotification } from '../../core/models/notification.interface';
 
 import { TimeAgoPipe } from '../../shared/pipes/time-ago-pipe';
 
@@ -17,7 +17,7 @@ export class NotificationComponent implements OnInit{
   private readonly notificationsService = inject(NotificationsService);
   private readonly notificationState = inject(NotificationStateService);
 
-  notifications = signal<Notification[]>([]);
+  notifications = signal<UserNotification[]>([]);
   activeTab = signal<NotifTab>('all');
   isLoading = signal(false);
   isLoadingMore = signal(false);
@@ -84,7 +84,7 @@ export class NotificationComponent implements OnInit{
     this.loadNotifications();
   }
 
-  markAsRead(notification: Notification): void {
+  markAsRead(notification: UserNotification): void {
     if (notification.isRead) return;
 
     this.notificationsService
