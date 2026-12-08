@@ -47,7 +47,7 @@ export class CommentsSectionComponent implements OnInit {
 
   viewAllComments(): void {
     this.isLoading.set(true);
-    this.commentsService.getPostComments(this.post._id).subscribe({
+    this.commentsService.getCommentsForPost(this.post._id).subscribe({
       next: (res) => {
         this.comments.set(res.data.comments);
         this.showAllComments.set(true);
@@ -87,7 +87,7 @@ export class CommentsSectionComponent implements OnInit {
     }
 
     this.isSubmitting.set(true);
-    this.commentsService.createComment(this.post._id, formData).subscribe({
+    this.commentsService.addComment(this.post._id, formData).subscribe({
       next: (res) => {
         this.comments.update(list => [res.data.comment, ...list]);
         this.post.commentsCount++;

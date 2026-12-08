@@ -5,18 +5,15 @@ import { Post } from '../models/post.interface';
   providedIn: 'root',
 })
 export class PostStateService {
-  // Signal that holds the latest created post
-  // null means no new post yet
-  private readonly _newPost = signal<Post | null>(null);
+  private readonly latestPublishedPostSignal = signal<Post | null>(null);
 
-  // Public read-only signal for components to listen to
-  readonly newPost = this._newPost.asReadonly();
+  readonly latestPublishedPost = this.latestPublishedPostSignal.asReadonly();
 
-  publishNewPost(post: Post): void {
-    this._newPost.set(post);
+  announcePublishedPost(post: Post): void {
+    this.latestPublishedPostSignal.set(post);
   }
 
-  clearNewPost(): void {
-    this._newPost.set(null);
+  clearPublishedPost(): void {
+    this.latestPublishedPostSignal.set(null);
   }
 }

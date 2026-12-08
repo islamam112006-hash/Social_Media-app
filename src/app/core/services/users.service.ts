@@ -7,40 +7,40 @@ import { environment } from '../../../environments/environment';
   providedIn: 'root',
 })
 export class UsersService {
-  private readonly httpClient = inject(HttpClient)
+  private readonly http = inject(HttpClient)
 
-  getFollowSugguestions(limit:number = 5):Observable<any>{
-    return this.httpClient.get(`${environment.baseUrl}/users/suggestions?limit=${limit}`)
+  getFollowSuggestions(limit: number = 5): Observable<any> {
+    return this.http.get(`${environment.baseUrl}/users/suggestions?limit=${limit}`)
   }
-  getAllSuggestions(page: number = 1, limit: number = 20, q: string = ''): Observable<any> {
-    return this.httpClient.get(
+  searchSuggestions(page: number = 1, limit: number = 20, q: string = ''): Observable<any> {
+    return this.http.get(
       `${environment.baseUrl}/users/suggestions?page=${page}&limit=${limit}&q=${q}`
     );
   }
 
-  follow_unFollowUser(userId:string):Observable<any>
+  toggleUserFollow(userId: string): Observable<any>
   {
-    return this.httpClient.put(`${environment.baseUrl}/users/${userId}/follow`,null)
+    return this.http.put(`${environment.baseUrl}/users/${userId}/follow`, null)
   }
 
-  getMyProfileData():Observable<any>{
-    return this.httpClient.get(`${environment.baseUrl}/users/profile-data`)
+  getCurrentUserProfile(): Observable<any> {
+    return this.http.get(`${environment.baseUrl}/users/profile-data`)
   }
 
-  uploadProfilePhoto(data:FormData):Observable<any>{
-    return this.httpClient.put(`${environment.baseUrl}/users/upload-photo`,data)
+  uploadProfilePhoto(photoPayload: FormData): Observable<any> {
+    return this.http.put(`${environment.baseUrl}/users/upload-photo`, photoPayload)
   }
 
-  getUserProfile(userId:string):Observable<any>{
-    return this.httpClient.get(`${environment.baseUrl}/users/${userId}/profile`)
+  getUserProfileById(userId: string): Observable<any> {
+    return this.http.get(`${environment.baseUrl}/users/${userId}/profile`)
   }
-  getUserPosts(userId:string):Observable<any>{
-    return this.httpClient.get(`${environment.baseUrl}/users/${userId}/posts`)
+  getPostsByUserId(userId: string): Observable<any> {
+    return this.http.get(`${environment.baseUrl}/users/${userId}/posts`)
   }
-  uploadProfileCover(data:FormData):Observable<any>{
-    return this.httpClient.put(`${environment.baseUrl}/users/upload-cover`,data)
+  uploadProfileCover(coverPayload: FormData): Observable<any> {
+    return this.http.put(`${environment.baseUrl}/users/upload-cover`, coverPayload)
   }
-  deleteProfileCover():Observable<any>{
-    return this.httpClient.delete(`${environment.baseUrl}/users/cover`)
+  deleteProfileCover(): Observable<any> {
+    return this.http.delete(`${environment.baseUrl}/users/cover`)
   }
 }

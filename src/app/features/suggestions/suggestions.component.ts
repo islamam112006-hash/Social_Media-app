@@ -45,7 +45,7 @@ export class SuggestionsComponent  implements OnInit, OnDestroy  {
   loadSuggestions(q: string = this.searchQuery): void {
     this.isLoading.set(true);
     this.usersService
-      .getAllSuggestions(1, this.currentLimit, q)
+      .searchSuggestions(1, this.currentLimit, q)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (res) => {
@@ -64,7 +64,7 @@ export class SuggestionsComponent  implements OnInit, OnDestroy  {
     this.currentLimit += 20;
     this.isLoadingMore.set(true);
     this.usersService
-      .getAllSuggestions(1, this.currentLimit, this.searchQuery)
+      .searchSuggestions(1, this.currentLimit, this.searchQuery)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (res) => {
@@ -81,7 +81,7 @@ export class SuggestionsComponent  implements OnInit, OnDestroy  {
 
   onFriendFollowed(friendId: string): void {
     this.usersService
-      .follow_unFollowUser(friendId)
+      .toggleUserFollow(friendId)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         error: (err) => console.log(err),

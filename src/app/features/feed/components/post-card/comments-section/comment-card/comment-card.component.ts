@@ -55,7 +55,7 @@ export class CommentCardComponent implements OnInit {
 
   loadReplies(): void {
     this.isLoadingReplies.set(true);
-    this.commentsService.getCommentReplies(this.postId, this.comment._id).subscribe({
+    this.commentsService.getRepliesForComment(this.postId, this.comment._id).subscribe({
       next: (res) => {
         this.replies.set(res.data.replies);
         this.showReplies.set(true);
@@ -98,7 +98,7 @@ export class CommentCardComponent implements OnInit {
 
     this.isSubmittingReply.set(true);
     this.commentsService
-      .createReply(this.postId, this.comment._id, formData)
+      .addReply(this.postId, this.comment._id, formData)
       .subscribe({
         next: (res) => {
           this.replies.update(list => [...list, res.data.reply]);
@@ -126,7 +126,7 @@ export class CommentCardComponent implements OnInit {
     this.isLiked.set(!wasLiked);
     this.likesCount.update(v => wasLiked ? v - 1 : v + 1);
 
-    this.commentsService.like_unlikeComment(this.postId, this.comment._id).subscribe({
+    this.commentsService.toggleCommentLike(this.postId, this.comment._id).subscribe({
       error: (err) => {
         // revert on failure
         console.log(err);

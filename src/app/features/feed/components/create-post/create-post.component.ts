@@ -99,7 +99,7 @@ export class CreatePostComponent {
     }
 
     this.isLoading.set(true);
-    this.postsService.createPost(formData).subscribe({
+    this.postsService.publishPost(formData).subscribe({
       next: (res) => {
         this.postCreated.emit(res.data.post);
         this.resetForm();

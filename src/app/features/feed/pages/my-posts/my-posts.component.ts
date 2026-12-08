@@ -17,11 +17,11 @@ export class MyPostsComponent {
   posts: Post[] = []
 
   ngOnInit(): void {
-    this.getMyPosts()
+    this.loadCurrentUserPosts()
   }
   
-  getMyPosts():void {
-    this.postsService.getMyPosts().subscribe(
+  loadCurrentUserPosts(): void {
+    this.postsService.getCurrentUserPosts().subscribe(
       {
         next : (res)=>{
           console.log(res)
@@ -31,7 +31,7 @@ export class MyPostsComponent {
           console.log(err)
         },
         complete : ()=>{
-          this.posts = this.postActionsService.normalizePostsLikes(this.posts);
+          this.posts = this.postActionsService.applyCurrentUserLikeState(this.posts);
         }
       }
     )

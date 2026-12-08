@@ -8,38 +8,38 @@ import { environment } from '../../../environments/environment';
   providedIn: 'root',
 })
 export class PostsService {
-  private readonly httpClient = inject(HttpClient)
+  private readonly http = inject(HttpClient)
 
-  getAllPosts():Observable<any> {
-    return this.httpClient.get(environment.baseUrl + `/posts` )
+  getCommunityPosts(): Observable<any> {
+    return this.http.get(environment.baseUrl + `/posts`)
   }
-  getHomeFeedPosts():Observable<any>{
-    return this.httpClient.get(environment.baseUrl + `/posts/feed?only=following&limit=20&page=1`)
+  getFollowingFeed(): Observable<any> {
+    return this.http.get(environment.baseUrl + `/posts/feed?only=following&limit=20&page=1`)
   }
-  getSavedPosts():Observable<any>{
-    return this.httpClient.get(`${environment.baseUrl}/users/bookmarks?limit=20&page=1`)
+  getBookmarkedPosts(): Observable<any> {
+    return this.http.get(`${environment.baseUrl}/users/bookmarks?limit=20&page=1`)
   }
-  getMyPosts(limit:number = 20 , page:number = 1 ):Observable<any>{
-    return this.httpClient.get(`${environment.baseUrl}/posts/feed?only=me&limit=${limit}&page=${page}`)
+  getCurrentUserPosts(limit: number = 20, page: number = 1): Observable<any> {
+    return this.http.get(`${environment.baseUrl}/posts/feed?only=me&limit=${limit}&page=${page}`)
   }
-  createPost(data:any):Observable<any>{
-    return this.httpClient.post(environment.baseUrl + `/posts`,data)
+  publishPost(postPayload: any): Observable<any> {
+    return this.http.post(environment.baseUrl + `/posts`, postPayload)
   }
 
-  getSinglePost(postId:string):Observable<any>{
-    return this.httpClient.get(environment.baseUrl + `/posts/${postId}`)
+  getPostById(postId: string): Observable<any> {
+    return this.http.get(environment.baseUrl + `/posts/${postId}`)
   }
-  deletePost(postId:string):Observable<any>{
-    return this.httpClient.delete(environment.baseUrl+`/posts/${postId}`)
+  deletePostById(postId: string): Observable<any> {
+    return this.http.delete(environment.baseUrl + `/posts/${postId}`)
   }
-  getPostLikes(postId:string):Observable<any>{
-    return this.httpClient.get(environment.baseUrl+`/posts/${postId}/likes`)
+  getPostLikers(postId: string): Observable<any> {
+    return this.http.get(environment.baseUrl + `/posts/${postId}/likes`)
   }
-  like_unlikePost(postId:string):Observable<any>{
-    return this.httpClient.put(environment.baseUrl+`/posts/${postId}/like`,null)
+  togglePostLike(postId: string): Observable<any> {
+    return this.http.put(environment.baseUrl + `/posts/${postId}/like`, null)
   }
-  bookmark_Unbookmark(postId:string):Observable<any>{
-    return this.httpClient.put(environment.baseUrl+`/posts/${postId}/bookmark`,null)
+  togglePostBookmark(postId: string): Observable<any> {
+    return this.http.put(environment.baseUrl + `/posts/${postId}/bookmark`, null)
   }
 
 }

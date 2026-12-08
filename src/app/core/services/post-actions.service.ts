@@ -7,10 +7,10 @@ import { Post } from '../models/post.interface';
   providedIn: 'root',
 })
 export class PostActionsService {
-  private readonly postsService = inject(PostsService);
+  private readonly postApi = inject(PostsService);
 
   toggleLike(post: Post): Observable<any> {
-    return this.postsService.like_unlikePost(post._id).pipe(
+    return this.postApi.togglePostLike(post._id).pipe(
       tap((res) => {
         if (res.data.liked) {
           post.likesCount++;
@@ -24,19 +24,18 @@ export class PostActionsService {
   }
 
   toggleSave(post: Post): Observable<any> {
-    return this.postsService.bookmark_Unbookmark(post._id).pipe(
+    return this.postApi.togglePostBookmark(post._id).pipe(
       tap(() => {
         post.bookmarked = !post.bookmarked;
       })
     );
   }
 
-  // ── NEW ──────────────────────────────────────────────────
-  normalizePostsLikes(posts: Post[]): Post[] {
-    const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+  applyCurrentUserLikeState(posts: Post[]): Post[] {
+    const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
     return posts.map(post => ({
       ...post,
-      isLiked: post.likes?.includes(currentUser._id) ?? false,
+      isLiked: post.likes?.includes(storedUser._id) ?? false,
     }));
   }
 }

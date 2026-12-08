@@ -15,6 +15,6 @@ export class FeedLayoutComponent {
   private readonly postStateService = inject(PostStateService);
 
   onPostCreated(post: Post): void {
-    this.postStateService.publishNewPost(post);
+    this.postStateService.announcePublishedPost(post);
   }
 }

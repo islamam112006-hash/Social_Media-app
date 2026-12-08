@@ -22,22 +22,22 @@ export class FeedComponent implements OnInit {
   constructor() {
     // React to new posts from the layout
     effect(() => {
-      const newPost = this.postStateService.newPost();
-      if (newPost) {
-        const exists = this.posts.some(p => p._id === newPost._id);
+      const latestPublishedPost = this.postStateService.latestPublishedPost();
+      if (latestPublishedPost) {
+        const exists = this.posts.some(p => p._id === latestPublishedPost._id);
         if (!exists) {
-          this.posts.unshift(newPost);
+          this.posts.unshift(latestPublishedPost);
         }
       }
     });
   }
   
   ngOnInit(): void {
-    this.getAllPosts()
+    this.loadFollowingFeed()
   }
   
-  getAllPosts():void {
-    this.postsService.getHomeFeedPosts().subscribe(
+  loadFollowingFeed(): void {
+    this.postsService.getFollowingFeed().subscribe(
       {
         next : (res)=>{
           console.log(res)
@@ -47,7 +47,7 @@ export class FeedComponent implements OnInit {
           console.log(err)
         }, 
         complete : ()=>{
-          this.posts = this.postActionsService.normalizePostsLikes(this.posts);
+          this.posts = this.postActionsService.applyCurrentUserLikeState(this.posts);
         }
       }
     )

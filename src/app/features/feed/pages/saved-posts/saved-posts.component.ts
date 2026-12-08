@@ -17,13 +17,13 @@ export class SavedPostsComponent implements OnInit {
   posts: Post[] = [];
 
   ngOnInit(): void {
-    this.getAllPosts();
+    this.loadBookmarkedPosts();
   }
 
 
-  getAllPosts()
+  loadBookmarkedPosts(): void
   {
-    this.postsService.getSavedPosts().subscribe({
+    this.postsService.getBookmarkedPosts().subscribe({
       next : (res)=> {
         console.log(res)
         this.posts = res.data.bookmarks
@@ -32,7 +32,7 @@ export class SavedPostsComponent implements OnInit {
         console.log(err)
       },
       complete : ()=> {
-        this.posts = this.postActionsService.normalizePostsLikes(this.posts);
+        this.posts = this.postActionsService.applyCurrentUserLikeState(this.posts);
       }
     })
   }

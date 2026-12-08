@@ -68,7 +68,7 @@ export class ProfileComponent implements OnInit {
 
   loadMyProfile(): void {
     this.isLoading.set(true);
-    this.usersService.getMyProfileData().subscribe({
+    this.usersService.getCurrentUserProfile().subscribe({
       next: (res) => {
         this.myProfile.set(res.data.user);
         this.hasCover.set(!!res.data.user.cover);
@@ -84,7 +84,7 @@ export class ProfileComponent implements OnInit {
   }
 
   loadMyPosts(): void {
-    this.postsService.getMyPosts().subscribe({
+    this.postsService.getCurrentUserPosts().subscribe({
       next: (res) => {
         this.posts.set(res.data.posts);
         this.myPostsPosts.set(res.data.posts)
@@ -95,7 +95,7 @@ export class ProfileComponent implements OnInit {
   }
 
   loadSavedPosts(): void {
-    this.postsService.getSavedPosts().subscribe({
+    this.postsService.getBookmarkedPosts().subscribe({
       next: (res) => {
         // stored separately to switch tabs
         this.savedPosts.set(res.data.bookmarks);
@@ -124,7 +124,7 @@ export class ProfileComponent implements OnInit {
 
   loadFriendProfile(): void {
     this.isLoading.set(true);
-    this.usersService.getUserProfile(this.userId!).subscribe({
+    this.usersService.getUserProfileById(this.userId!).subscribe({
       next: (res) => {
         this.friendProfile.set(res.data.user);
         this.hasCover.set(!!res.data.user.cover);
@@ -142,7 +142,7 @@ export class ProfileComponent implements OnInit {
   }
 
   loadFriendPosts(): void {
-    this.usersService.getUserPosts(this.userId!).subscribe({
+    this.usersService.getPostsByUserId(this.userId!).subscribe({
       next: (res) => this.posts.set(res.data.posts),
       error: (err) => console.log(err),
     });
@@ -150,7 +150,7 @@ export class ProfileComponent implements OnInit {
 
   toggleFollow(): void {
     this.isFollowLoading.set(true);
-    this.usersService.follow_unFollowUser(this.userId!).subscribe({
+    this.usersService.toggleUserFollow(this.userId!).subscribe({
       next: (res) => {
         this.isFollowing.set(res.data.followed);
         this.isFollowLoading.set(false);

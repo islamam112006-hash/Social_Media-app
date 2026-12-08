@@ -7,39 +7,39 @@ import { environment } from '../../../environments/environment';
   providedIn: 'root',
 })
 export class CommentsService {
-  private readonly httpClient = inject(HttpClient)
+  private readonly http = inject(HttpClient)
 
-  getPostComments(postId:string,page:number= 1,limit:number = 10):Observable<any>
+  getCommentsForPost(postId: string, page: number = 1, limit: number = 10): Observable<any>
   {
-    return this.httpClient.get(`${environment.baseUrl}/posts/${postId}/comments?page=${page}&limit=${limit}`)
+    return this.http.get(`${environment.baseUrl}/posts/${postId}/comments?page=${page}&limit=${limit}`)
   }
 
-  createComment(postId:string ,data:FormData):Observable<any>
+  addComment(postId: string, commentPayload: FormData): Observable<any>
   {
-    return this.httpClient.post(`${environment.baseUrl}/posts/${postId}/comments`,data)
+    return this.http.post(`${environment.baseUrl}/posts/${postId}/comments`, commentPayload)
   }
 
-  getCommentReplies(postId:string,commentId:string,page:number = 1 , limit : number = 10):Observable<any>
+  getRepliesForComment(postId: string, commentId: string, page: number = 1, limit: number = 10): Observable<any>
   {
-    return this.httpClient.get(`${environment.baseUrl}/posts/${postId}/comments/${commentId}/replies?page=${page}&limit=${limit}`)
+    return this.http.get(`${environment.baseUrl}/posts/${postId}/comments/${commentId}/replies?page=${page}&limit=${limit}`)
   }
 
-  createReply(postId:string, commentId:string,data:FormData):Observable<any>
+  addReply(postId: string, commentId: string, replyPayload: FormData): Observable<any>
   {
-    return this.httpClient.post(`${environment.baseUrl}/posts/${postId}/comments/${commentId}/replies`,data)
+    return this.http.post(`${environment.baseUrl}/posts/${postId}/comments/${commentId}/replies`, replyPayload)
   }
 
-  updateComment(postId:string,commentId:string,data:FormData):Observable<any>
+  updateComment(postId: string, commentId: string, commentPayload: FormData): Observable<any>
   {
-    return this.httpClient.put(`${environment.baseUrl}/posts/${postId}/comments/${commentId}`,data)
+    return this.http.put(`${environment.baseUrl}/posts/${postId}/comments/${commentId}`, commentPayload)
   }
 
-  deleteComment(postId:string, commentId:string):Observable<any>
+  deleteComment(postId: string, commentId: string): Observable<any>
   {
-    return this.httpClient.delete(`${environment.baseUrl}/posts/${postId}/comments/${commentId}`)
+    return this.http.delete(`${environment.baseUrl}/posts/${postId}/comments/${commentId}`)
   }
-  like_unlikeComment(postId:string,commentId:string):Observable<any>
+  toggleCommentLike(postId: string, commentId: string): Observable<any>
   {
-    return this.httpClient.put(`${environment.baseUrl}/posts/${postId}/comments/${commentId}/like`,null)
+    return this.http.put(`${environment.baseUrl}/posts/${postId}/comments/${commentId}/like`, null)
   }
 }

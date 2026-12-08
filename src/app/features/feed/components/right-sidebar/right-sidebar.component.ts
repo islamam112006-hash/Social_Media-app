@@ -18,7 +18,7 @@ export class RightSidebarComponent implements OnInit {
   }
 
   getFollowers():void {
-    this.usersService.getFollowSugguestions().subscribe({
+    this.usersService.getFollowSuggestions().subscribe({
       next : (res)=>{
         console.log(res)
         this.friends = res.data.suggestions
@@ -38,7 +38,7 @@ export class RightSidebarComponent implements OnInit {
     this.isExpanded.update(v => !v);
   }
   onFriendFollowed(friendId: string): void {
-    this.usersService.follow_unFollowUser(friendId).subscribe({
+    this.usersService.toggleUserFollow(friendId).subscribe({
       next :(res)=>{
         console.log(res)
       },

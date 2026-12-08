@@ -31,11 +31,11 @@ export class SinglePostComponent implements OnInit {
 
   loadPost(postId: string): void {
     this.isLoading.set(true);
-    this.postsService.getSinglePost(postId).subscribe({
+    this.postsService.getPostById(postId).subscribe({
       next: (res) => {
         const post = res.data.post;
         // check isLiked
-        this.post.set(this.postActionsService.normalizePostsLikes([post])[0]);
+        this.post.set(this.postActionsService.applyCurrentUserLikeState([post])[0]);
         this.isLoading.set(false);
       },
       error: (err) => {
