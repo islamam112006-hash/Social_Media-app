@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { appTestProviders } from '../../testing/test-helpers';
 
 import { NotificationComponent } from './notification.component';
 
@@ -8,7 +9,8 @@ describe('NotificationComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NotificationComponent]
+      imports: [NotificationComponent],
+      providers: appTestProviders,
     })
     .compileComponents();
 

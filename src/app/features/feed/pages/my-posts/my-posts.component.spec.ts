@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { appTestProviders } from '../../../../testing/test-helpers';
 
 import { MyPostsComponent } from './my-posts.component';
 
@@ -8,7 +9,8 @@ describe('MyPostsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MyPostsComponent]
+      imports: [MyPostsComponent],
+      providers: appTestProviders,
     })
     .compileComponents();
 

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { appTestProviders } from '../../../../testing/test-helpers';
 
 import { LeftSidebarComponent } from './left-sidebar.component';
 
@@ -8,7 +9,8 @@ describe('LeftSidebarComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LeftSidebarComponent]
+      imports: [LeftSidebarComponent],
+      providers: appTestProviders,
     })
     .compileComponents();
 

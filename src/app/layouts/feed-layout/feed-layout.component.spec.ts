@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { appTestProviders } from '../../testing/test-helpers';
 
 import { FeedLayoutComponent } from './feed-layout.component';
 
@@ -8,7 +9,8 @@ describe('FeedLayoutComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FeedLayoutComponent]
+      imports: [FeedLayoutComponent],
+      providers: appTestProviders,
     })
     .compileComponents();
 
