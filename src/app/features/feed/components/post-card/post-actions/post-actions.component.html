@@ -1,0 +1,59 @@
+<div class="grid grid-cols-4 gap-1 border-t border-line px-2 py-2">
+
+  <!-- LIKE -->
+  <button
+    (click)="like.emit()"
+    class="flex cursor-pointer items-center justify-center gap-2 rounded-full py-2.5 text-sm font-medium text-muted transition hover:bg-surface-2 hover:text-ink"
+
+    [class.text-brand]="post.isLiked">
+
+    <i
+      class="fa-thumbs-up"
+      [class.fa-solid]="post.isLiked"
+      [class.fa-regular]="!post.isLiked">
+    </i>
+
+    <span>Like</span>
+
+  </button>
+
+  <!-- COMMENT -->
+  <button
+    (click)="comment.emit()"
+    class="flex cursor-pointer items-center justify-center gap-2 rounded-full py-2.5 text-sm text-muted transition hover:bg-surface-2 hover:text-ink">
+
+    <i class="fa-regular fa-comment"></i>
+
+    <span>Comment</span>
+
+  </button>
+
+  <!-- SHARE -->
+  <button
+    (click)="share.emit()"
+    class="flex cursor-pointer items-center justify-center gap-2 rounded-full py-2.5 text-sm text-muted transition hover:bg-surface-2 hover:text-ink">
+
+    <i class="fa-regular fa-paper-plane"></i>
+
+    <span>Share</span>
+
+  </button>
+
+  <!-- SAVE -->
+  <button
+    (click)="save.emit()"
+    class="flex cursor-pointer items-center justify-center gap-2 rounded-full py-2.5 text-sm font-medium text-muted transition hover:bg-surface-2 hover:text-ink"
+
+    [class.text-brand]="post.bookmarked">
+
+    <i
+      class="fa-bookmark"
+      [class.fa-solid]="post.bookmarked"
+      [class.fa-regular]="!post.bookmarked">
+    </i>
+
+    <span>Save</span>
+
+  </button>
+
+</div>

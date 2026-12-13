@@ -1,0 +1,54 @@
+<div class="fixed inset-0 z-50 flex items-end justify-center bg-black/70 sm:items-center sm:p-4" (click)="close()">
+  <div class="surface card w-full max-w-lg overflow-hidden rounded-t-2xl sm:rounded-2xl" (click)="$event.stopPropagation()">
+
+    <div class="flex items-center justify-between border-b border-line px-5 py-4">
+      <h3 class="text-base font-bold text-ink">Share post</h3>
+      <button (click)="close()" class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="space-y-3 px-5 py-4">
+      <textarea
+        [ngModel]="shareBody()"
+        (ngModelChange)="shareBody.set($event)"
+        rows="3"
+        placeholder="Say something about this post..."
+        class="w-full resize-none rounded-xl border border-line bg-surface-2 p-3 text-sm text-ink outline-none placeholder:text-muted focus:border-brand"
+      ></textarea>
+
+      <div class="overflow-hidden rounded-xl border border-line">
+        <div class="flex items-center gap-3 p-3">
+          <img [src]="post.user.photo" class="avatar h-9 w-9 rounded-full object-cover" />
+          <div>
+            <p class="text-sm font-semibold leading-none text-ink">{{ post.user.name }}</p>
+            <p class="mt-1 text-xs text-muted">@{{ post.user.username }}</p>
+          </div>
+        </div>
+        @if (post.body) {
+          <p class="whitespace-pre-line break-words px-3 pb-3 text-sm text-ink">{{ post.body }}</p>
+        }
+        @if (post.image) {
+          <img [src]="post.image" class="max-h-56 w-full object-cover" />
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <p class="text-xs text-red-500">{{ errorMessage() }}</p>
+      }
+    </div>
+
+    <div class="flex items-center justify-end gap-2 border-t border-line px-5 py-3">
+      <button (click)="close()" class="cursor-pointer rounded-full border border-line px-4 py-2 text-sm text-muted transition hover:text-ink">
+        Cancel
+      </button>
+      <button (click)="submit()" [disabled]="isSubmitting()" class="flex cursor-pointer items-center gap-2 rounded-full bg-brand px-5 py-2 text-sm font-bold text-on-brand transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">
+        @if (isSubmitting()) {
+          <i class="fa-solid fa-spinner fa-spin"></i>
+        }
+        Share now
+      </button>
+    </div>
+
+  </div>
+</div>
