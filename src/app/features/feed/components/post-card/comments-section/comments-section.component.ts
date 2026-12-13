@@ -4,12 +4,11 @@ import { CommentsService } from '../../../../../core/services/comments.service';
 import { Comment } from '../../../../../core/models/comment.interface';
 import { Post } from '../../../../../core/models/post.interface';
 import { CommentCardComponent } from './comment-card/comment-card.component';
-import { TimeAgoPipe } from '../../../../../shared/pipes/time-ago.pipe';
 
 @Component({
   selector: 'app-comments-section',
   standalone: true,
-  imports: [FormsModule, CommentCardComponent, TimeAgoPipe],
+  imports: [FormsModule, CommentCardComponent],
   templateUrl: './comments-section.component.html',
 })
 export class CommentsSectionComponent implements OnInit {
