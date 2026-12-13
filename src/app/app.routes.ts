@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component';
-import { NotFoundComponent } from './features/notfound/notfound.component';
+import { NotFoundComponent } from './features/not-found/not-found.component';
 import { ProfileComponent } from './features/profile/profile.component';
 import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
 import { LoginComponent } from './features/login/login.component';
@@ -9,8 +9,8 @@ import { FeedComponent } from './features/feed/pages/feed/feed.component';
 import { NotificationComponent } from './features/notification/notification.component';
 import { ForgotPasswordComponent } from './features/forgot-password/forgot-password.component';
 import { ChangePasswordComponent } from './features/change-password/change-password.component';
-import { authGuard } from './core/auth/gaurds/auth-guard';
-import { guestOnlyGuard } from './core/auth/gaurds/user-guard';
+import { authGuard } from './core/auth/guards/auth.guard';
+import { guestOnlyGuard } from './core/auth/guards/guest-only.guard';
 import { MyPostsComponent } from './features/feed/pages/my-posts/my-posts.component';
 import { CommunityPostsComponent } from './features/feed/pages/community-posts/community-posts.component';
 import { SavedPostsComponent } from './features/feed/pages/saved-posts/saved-posts.component';

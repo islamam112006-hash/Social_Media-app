@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Post } from '../../../../../core/models/post.interface';
-import { TimeAgoPipe } from '../../../../../shared/pipes/time-ago-pipe';
+import { TimeAgoPipe } from '../../../../../shared/pipes/time-ago.pipe';
 
 @Component({
   selector: 'app-post-header',

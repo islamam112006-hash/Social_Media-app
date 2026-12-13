@@ -4,7 +4,7 @@ import { CommentsService } from '../../../../../core/services/comments.service';
 import { Comment } from '../../../../../core/models/comment.interface';
 import { Post } from '../../../../../core/models/post.interface';
 import { CommentCardComponent } from './comment-card/comment-card.component';
-import { TimeAgoPipe } from '../../../../../shared/pipes/time-ago-pipe';
+import { TimeAgoPipe } from '../../../../../shared/pipes/time-ago.pipe';
 
 @Component({
   selector: 'app-comments-section',

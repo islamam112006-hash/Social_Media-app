@@ -4,8 +4,8 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-notfound',
   imports: [RouterLink],
-  templateUrl: './notfound.component.html',
-  styleUrl: './notfound.component.css',
+  templateUrl: './not-found.component.html',
+  styleUrl: './not-found.component.css',
 })
 export class NotFoundComponent {
 

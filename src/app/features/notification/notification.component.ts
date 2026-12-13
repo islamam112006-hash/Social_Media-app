@@ -4,7 +4,7 @@ import { NotificationsService } from '../../../app/core/services/notifications.s
 import { NotificationStateService } from '../../core/services/notification-state.service';
 import { UserNotification } from '../../core/models/notification.interface';
 
-import { TimeAgoPipe } from '../../shared/pipes/time-ago-pipe';
+import { TimeAgoPipe } from '../../shared/pipes/time-ago.pipe';
 
 type NotificationTab = 'all' | 'unread';
 @Component({

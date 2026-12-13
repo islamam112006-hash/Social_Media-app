@@ -1,6 +1,6 @@
 import { Component, EventEmitter, inject, Input, OnInit, Output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TimeAgoPipe } from '../../../../../../shared/pipes/time-ago-pipe';
+import { TimeAgoPipe } from '../../../../../../shared/pipes/time-ago.pipe';
 import { Comment } from '../../../../../../core/models/comment.interface';
 import { CommentReply } from '../../../../../../core/models/reply.interface';
 import { CommentsService } from '../../../../../../core/services/comments.service';

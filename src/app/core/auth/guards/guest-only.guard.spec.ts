@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { CanActivateFn } from '@angular/router';
 
-import { guestOnlyGuard } from './user-guard';
+import { guestOnlyGuard } from './guest-only.guard';
 
 describe('guestOnlyGuard', () => {
   const executeGuard: CanActivateFn = (...guardParameters) => 
