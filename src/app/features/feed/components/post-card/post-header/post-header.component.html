@@ -41,13 +41,15 @@
   
     <!-- MENU (only on my own posts) -->
     @if (isMyPost) {
-      <button class=" cursor-pointer text-muted transition hover:text-ink " (click)="togglePostActionsMenu()">
+      <div class="relative">
 
-        <i class="fa-solid fa-ellipsis"></i>
+        <button class=" cursor-pointer text-muted transition hover:text-ink " (click)="togglePostActionsMenu()">
+          <i class="fa-solid fa-ellipsis"></i>
+        </button>
 
         @if (isPostActionsMenuOpen) {
 
-          <div class="surface absolute right-4 top-14 z-20 w-40 rounded-xl p-2 shadow-[var(--shadow-pop)]">
+          <div class="surface absolute right-0 top-full z-20 mt-1 w-40 rounded-xl p-2 shadow-[var(--shadow-pop)]">
 
             <button
               (click)="requestEdit()"
@@ -65,7 +67,7 @@
 
         }
 
-      </button>
+      </div>
     }
 
-  </div>
+</div>
