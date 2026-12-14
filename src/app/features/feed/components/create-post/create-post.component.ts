@@ -105,7 +105,7 @@ export class CreatePostComponent {
     this.isPublishingPost.set(true);
     this.postsService.publishPost(formData).subscribe({
       next: (res) => {
-        this.postCreated.emit(res.data.post);
+        this.postCreated.emit(this.withCurrentUserAsAuthor(res.data.post));
         this.resetPostComposer();
         this.isPublishingPost.set(false);
       },
@@ -114,6 +114,30 @@ export class CreatePostComponent {
         this.isPublishingPost.set(false);
       },
     });
+  }
+
+  // The create endpoint answers with the author as an id, not an object, so the new
+  // card would render with a broken avatar and no name until the feed is fetched
+  // again. Fill the author (and the counters) in from the user we already have.
+  private withCurrentUserAsAuthor(createdPost: any): any {
+    const currentUser = this.currentUser();
+    if (!currentUser) return createdPost;
+
+    return {
+      ...createdPost,
+      user: {
+        _id: currentUser._id,
+        name: currentUser.name,
+        username: currentUser.username,
+        photo: currentUser.photo,
+      },
+      likesCount: createdPost.likesCount ?? 0,
+      commentsCount: createdPost.commentsCount ?? 0,
+      sharesCount: createdPost.sharesCount ?? 0,
+      likes: createdPost.likes ?? [],
+      isLiked: false,
+      bookmarked: false,
+    };
   }
 
   private resetPostComposer(): void {
