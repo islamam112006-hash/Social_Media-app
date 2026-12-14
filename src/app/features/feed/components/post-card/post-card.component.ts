@@ -27,6 +27,7 @@ export class PostCardComponent {
   @Input({ required: true }) post!: Post;
   @Output() likeRequested = new EventEmitter<Post>();
   @Output() saveRequested = new EventEmitter<Post>();
+  @Output() deleted = new EventEmitter<Post>();
 
   private readonly postsService = inject(PostsService);
   private readonly toastr = inject(ToastrService);
@@ -119,6 +120,7 @@ export class PostCardComponent {
         this.isDeleting = false;
         this.isDeleted = true;
         this.toastr.success('Post deleted');
+        this.deleted.emit(this.post);
       },
       error: (err) => {
         console.log(err);
