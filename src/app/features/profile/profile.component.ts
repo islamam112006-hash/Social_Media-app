@@ -120,6 +120,18 @@ export class ProfileComponent implements OnInit {
   // store my posts separately for tab switching
   currentUserPosts = signal<Post[]>([]);
 
+  onPostDeleted(deletedPost: Post): void {
+    const wasMyPost = this.currentUserPosts().some(post => post._id === deletedPost._id);
+
+    this.currentUserPosts.update(posts => posts.filter(post => post._id !== deletedPost._id));
+    this.savedPosts.update(posts => posts.filter(post => post._id !== deletedPost._id));
+    this.displayedPosts.update(posts => posts.filter(post => post._id !== deletedPost._id));
+
+    if (wasMyPost) {
+      this.currentUserPostsCount.update(count => Math.max(0, count - 1));
+    }
+  }
+
   // ─── FRIEND PROFILE ───────────────────────────────────────
 
   loadViewedUserProfile(): void {
