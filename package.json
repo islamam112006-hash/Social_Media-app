@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "deploy": "ng build --output-path=dist/social-app --base-href=/SocialApp/ && npx angular-cli-ghpages --dir=dist/social-app/browser"
+    "deploy": "ng build --base-href=/Social_Media-app/ && npx angular-cli-ghpages --dir=dist/socialApp/browser"
   },
   "prettier": {
     "printWidth": 100,
