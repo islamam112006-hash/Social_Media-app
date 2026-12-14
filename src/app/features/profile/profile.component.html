@@ -297,6 +297,7 @@
               [post]="post"
               (likeRequested)="togglePostLike(post)"
               (saveRequested)="togglePostBookmark(post)"
+              (deleted)="onPostDeleted(post)"
             />
           }
         } @else {
